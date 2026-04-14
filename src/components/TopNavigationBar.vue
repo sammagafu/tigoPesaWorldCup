@@ -89,17 +89,20 @@ watch(() => route.path, () => {
 
 <style scoped>
 .navbar-logo {
-  height: 80px;
+  height: 44px;
   width: auto;
   object-fit: contain;
 }
 .navbar-spacer {
   pointer-events: none;
-  height: 88px; /* matches logo + padding */
+  height: 68px; /* mobile-first: smaller header */
 }
 @media (min-width: 992px) {
+  .navbar-logo {
+    height: 64px;
+  }
   .navbar-spacer {
-    height: 96px;
+    height: 86px;
   }
 }
 
@@ -138,6 +141,16 @@ watch(() => route.path, () => {
   padding-top: 0.5rem;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
   justify-content: center;
+}
+.navbar-menu .navbar-actions .btn {
+  width: 100%;
+  justify-content: center;
+  min-height: 2.75rem;
+}
+@media (min-width: 576px) {
+  .navbar-menu .navbar-actions .btn {
+    width: auto;
+  }
 }
 
 /* Desktop: logo and links on same line, one row */

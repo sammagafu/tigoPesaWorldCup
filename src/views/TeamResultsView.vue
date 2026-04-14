@@ -4,6 +4,7 @@ import { useSquadStore } from '@/stores/squad'
 import { useUserStore } from '@/stores/user'
 import TeamDisplayView from '@/components/TeamDisplayView.vue'
 import { currentGameweek } from '@/data/fixtures'
+import kitImage from '@/assets/images/kit.png'
 
 const squad = useSquadStore()
 const user = useUserStore()
@@ -113,12 +114,74 @@ function nextGameweek() {
         </div>
 
         <!-- Gameweek stats bar -->
-        <div class="d-flex flex-wrap align-items-center gap-3 gap-md-4 mb-4 p-3 rounded-2 border border-white border-opacity-10">
-          <span class="small"><span class="text-white text-opacity-70">Average points:</span> <strong class="text-white">46</strong></span>
-          <span class="small"><span class="text-white text-opacity-70">Highest points:</span> <strong class="text-white">119</strong></span>
-          <span class="badge bg-primary px-3 py-2">{{ gameweekPoints }} Latest points</span>
-          <span class="small"><span class="text-white text-opacity-70">GW Rank:</span> <strong class="text-white">9,110,365</strong></span>
-          <span class="small"><span class="text-white text-opacity-70">Transfers:</span> <strong class="text-white">{{ user.transfersUsed ?? 1 }}</strong></span>
+        <div class="row g-2 g-sm-3 mb-4">
+          <div class="col-6 col-lg">
+            <div class="rounded-2 p-3 border border-white border-opacity-10 h-100" style="background: var(--fp-bg-elevated);">
+              <span class="small d-block text-white text-opacity-70 mb-1">Average points</span>
+              <span class="small fw-bold text-white">46</span>
+            </div>
+          </div>
+          <div class="col-6 col-lg">
+            <div class="rounded-2 p-3 border border-white border-opacity-10 h-100" style="background: var(--fp-bg-elevated);">
+              <span class="small d-block text-white text-opacity-70 mb-1">Highest points</span>
+              <span class="small fw-bold text-white">119</span>
+            </div>
+          </div>
+          <div class="col-6 col-lg">
+            <div class="rounded-2 p-3 border border-white border-opacity-10 h-100 d-flex align-items-center gap-3" style="background: var(--fp-bg-elevated);">
+              <div
+                class="d-flex align-items-center justify-content-center text-white fw-bold position-relative"
+                :style="{
+                  width: '56px',
+                  height: '56px',
+                  backgroundImage: `url(${kitImage})`,
+                  backgroundSize: 'contain',
+                  backgroundPosition: 'center',
+                  backgroundRepeat: 'no-repeat',
+                  filter: 'drop-shadow(0 4px 10px rgba(0,0,0,0.35))',
+                }"
+                aria-hidden="true"
+              >
+                <span
+                  class="position-absolute"
+                  :style="{
+                    right: '-6px',
+                    bottom: '-6px',
+                    minWidth: '28px',
+                    height: '20px',
+                    padding: '0 8px',
+                    borderRadius: '999px',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    fontSize: '12px',
+                    fontWeight: 800,
+                    background: 'rgba(0,0,0,0.65)',
+                    border: '1px solid rgba(255,255,255,0.22)',
+                    backdropFilter: 'blur(6px)',
+                  }"
+                >
+                  {{ gameweekPoints }}
+                </span>
+              </div>
+              <div class="min-w-0">
+                <span class="small d-block text-white text-opacity-70 mb-1">Latest points</span>
+                <span class="small fw-bold text-white">{{ gameweekPoints }}</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-lg">
+            <div class="rounded-2 p-3 border border-white border-opacity-10 h-100" style="background: var(--fp-bg-elevated);">
+              <span class="small d-block text-white text-opacity-70 mb-1">GW Rank</span>
+              <span class="small fw-bold text-white">9,110,365</span>
+            </div>
+          </div>
+          <div class="col-6 col-lg">
+            <div class="rounded-2 p-3 border border-white border-opacity-10 h-100" style="background: var(--fp-bg-elevated);">
+              <span class="small d-block text-white text-opacity-70 mb-1">Transfers</span>
+              <span class="small fw-bold text-white">{{ user.transfersUsed ?? 0 }}</span>
+            </div>
+          </div>
         </div>
 
         <div class="mb-2">

@@ -1,6 +1,8 @@
 import { defineStore } from 'pinia'
 
 const BUDGET = 100 // 100M
+const FREE_TRANSFERS_PER_WEEK = 3
+const TRANSFER_PENALTY_POINTS = 4
 
 export const useUserStore = defineStore('user', {
   state: () => ({
@@ -16,7 +18,8 @@ export const useUserStore = defineStore('user', {
     teamName: '',
     budget: BUDGET,
     transfersUsed: 0,
-    freeTransfersThisWeek: 2,
+    freeTransfersThisWeek: FREE_TRANSFERS_PER_WEEK,
+    transferPenaltyPointsThisWeek: 0,
     totalPoints: 0,
   }),
   getters: {
@@ -72,7 +75,9 @@ export const useUserStore = defineStore('user', {
         return true
       }
       this.transfersUsed++
-      return false // penalty applies
+      this.transferPenaltyPointsThisWeek += TRANSFER_PENALTY_POINTS
+      this.totalPoints -= TRANSFER_PENALTY_POINTS
+      return false // penalty applied
     },
     setFreeTransfers(count) {
       this.freeTransfersThisWeek = count
@@ -80,7 +85,8 @@ export const useUserStore = defineStore('user', {
     resetForDemo() {
       this.budget = BUDGET
       this.transfersUsed = 0
-      this.freeTransfersThisWeek = 2
+      this.freeTransfersThisWeek = FREE_TRANSFERS_PER_WEEK
+      this.transferPenaltyPointsThisWeek = 0
       // Optionally clear teamName for a full reset: this.teamName = ''
     },
   },

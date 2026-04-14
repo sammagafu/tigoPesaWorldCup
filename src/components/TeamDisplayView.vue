@@ -2,6 +2,7 @@
 import { ref, computed } from 'vue'
 import { currentGameweek, gameweekDeadline, mockFixtures } from '@/data/fixtures'
 import kitImage from '@/assets/images/kit.png'
+import logoUrl from '@/assets/logo.svg'
 
 const BENCH_SLOTS = ['B_GK', 'B_DEF', 'B_MID', 'B_FWD']
 const benchRows = [
@@ -23,6 +24,8 @@ const props = defineProps({
   highestPoints: { type: Number, default: 0 },
   /** When true, show gameweek points on each player card (for results view) */
   showGameweekPoints: { type: Boolean, default: false },
+  /** When true, show a "Next gameweek" fixtures strip */
+  showNextGameweek: { type: Boolean, default: true },
 })
 
 function playerPoints(pick) {
@@ -81,6 +84,8 @@ function nextFixtureForTeam(team) {
   const opp = isHome ? fix.away : fix.home
   return `${teamAbbr(opp)} (${isHome ? 'H' : 'A'})`
 }
+
+const nextGameweek = computed(() => currentGameweek + 1)
 </script>
 
 <template>
@@ -111,18 +116,85 @@ function nextFixtureForTeam(team) {
       </div>
     </div>
 
-    <!-- Gameweek stats bar -->
-    <div class="px-3 sm:px-4 py-3 flex flex-wrap items-center gap-3 sm:gap-4 text-xs border-b border-[var(--fp-border)]">
-      <span><span class="text-[var(--fp-text-muted)]">Avg:</span> <strong class="text-white">{{ avgPoints }}</strong> pts</span>
-      <span><span class="text-[var(--fp-text-muted)]">Highest:</span> <strong class="text-white">{{ highestPoints }}</strong></span>
-      <span class="fp-pill text-2.5xs">{{ gameweekPoints }} Latest</span>
-      <span v-if="gwRank"><span class="text-[var(--fp-text-muted)]">GW Rank:</span> <strong class="text-white">{{ gwRank?.toLocaleString() }}</strong></span>
-      <span><span class="text-[var(--fp-text-muted)]">Transfers:</span> <strong class="text-white">{{ transfers }}</strong></span>
+    <!-- Gameweek stat cards -->
+    <div class="p-4 border-b border-[var(--fp-border)]">
+      <div class="row g-2 g-sm-3">
+        <div class="col-6 col-lg">
+          <div class="rounded-2 p-3 border border-white border-opacity-10 h-100" style="background: var(--fp-bg-elevated);">
+            <span class="small d-block text-white text-opacity-70 mb-1">Avg</span>
+            <span class="small fw-bold text-white">{{ avgPoints }} pts</span>
+          </div>
+        </div>
+        <div class="col-6 col-lg">
+          <div class="rounded-2 p-3 border border-white border-opacity-10 h-100" style="background: var(--fp-bg-elevated);">
+            <span class="small d-block text-white text-opacity-70 mb-1">Highest</span>
+            <span class="small fw-bold text-white">{{ highestPoints }}</span>
+          </div>
+        </div>
+        <div class="col-6 col-lg">
+          <div class="rounded-2 p-3 border border-white border-opacity-10 h-100 d-flex align-items-center gap-3" style="background: var(--fp-bg-elevated);">
+            <div
+              class="d-flex align-items-center justify-content-center text-white fw-bold position-relative"
+              :style="{
+                width: '56px',
+                height: '56px',
+                backgroundImage: `url(${kitImage})`,
+                backgroundSize: 'contain',
+                backgroundPosition: 'center',
+                backgroundRepeat: 'no-repeat',
+                filter: 'drop-shadow(0 4px 10px rgba(0,0,0,0.35))',
+              }"
+              aria-hidden="true"
+            >
+              <span
+                class="position-absolute"
+                :style="{
+                  right: '-6px',
+                  bottom: '-6px',
+                  minWidth: '28px',
+                  height: '20px',
+                  padding: '0 8px',
+                  borderRadius: '999px',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  fontSize: '12px',
+                  fontWeight: 800,
+                  background: 'rgba(237, 28, 36, 0.95)',
+                  border: '1px solid rgba(255,255,255,0.22)',
+                  boxShadow: '0 8px 18px rgba(0,0,0,0.25)',
+                }"
+              >
+                {{ gameweekPoints }}
+              </span>
+            </div>
+            <div class="min-w-0">
+              <span class="small d-block text-white text-opacity-70 mb-1">Latest</span>
+              <span class="small fw-bold text-white">{{ gameweekPoints }} pts</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-lg">
+          <div class="rounded-2 p-3 border border-white border-opacity-10 h-100" style="background: var(--fp-bg-elevated);">
+            <span class="small d-block text-white text-opacity-70 mb-1">GW Rank</span>
+            <span class="small fw-bold text-white">{{ gwRank ? gwRank.toLocaleString() : '—' }}</span>
+          </div>
+        </div>
+        <div class="col-6 col-lg">
+          <div class="rounded-2 p-3 border border-white border-opacity-10 h-100" style="background: var(--fp-bg-elevated);">
+            <span class="small d-block text-white text-opacity-70 mb-1">Transfers</span>
+            <span class="small fw-bold text-white">{{ transfers }}</span>
+          </div>
+        </div>
+      </div>
     </div>
 
     <!-- Pitch View -->
     <div v-show="viewMode === 'pitch'" class="p-3 sm:p-4 overflow-x-auto">
       <div class="fantasy-pitch">
+        <div class="pitch-brand" aria-hidden="true">
+          <img :src="logoUrl" alt="" class="pitch-brand-logo" />
+        </div>
         <div class="fantasy-pitch-lines" aria-hidden="true" />
         <div class="relative grid gap-2 sm:gap-3 py-3 sm:py-4">
           <div v-for="row in pitchRows" :key="row.slot" class="flex flex-wrap justify-center gap-1.5 sm:gap-2 md:gap-3">
@@ -132,18 +204,17 @@ function nextFixtureForTeam(team) {
               class="fantasy-player-card relative"
             >
               <div
-                class="jersey jersey-kit d-flex align-items-center justify-content-center text-white fw-bold"
+                class="jersey jersey-kit d-flex align-items-center justify-content-center text-white fw-bold jersey-with-points"
                 :style="{ backgroundImage: `url(${kitImage})` }"
-                title="Jersey number"
+                title="Kit"
               >
-                <template v-if="showGameweekPoints">{{ playerPoints(pick) }}</template>
-                <template v-else>{{ pick.player?.jerseyNumber ?? '—' }}</template>
               </div>
               <div class="name">{{ pick.player?.name }}</div>
               <div class="meta text-2.5xs">{{ teamAbbr(pick.player?.team) }}<template v-if="nextFixtureForTeam(pick.player?.team)"> · {{ nextFixtureForTeam(pick.player?.team) }}</template></div>
-              <div v-if="!showGameweekPoints" class="price text-2.5xs">{{ formatPrice(pick.player?.price) }}</div>
-              <div class="points text-2.5xs">{{ playerPoints(pick) }} {{ showGameweekPoints ? 'GW pts' : 'pts' }}</div>
-              <span v-if="pick.isCaptain" class="absolute -top-0.5 left-1/2 -translate-x-1/2 text-2.5xs font-bold text-amber-400">C</span>
+              <div class="points-pill" :title="showGameweekPoints ? 'Gameweek points' : 'Points earned'">
+                {{ playerPoints(pick) }} {{ showGameweekPoints ? 'GW' : 'pts' }}
+              </div>
+              <span v-if="pick.isCaptain" class="captain-badge" aria-label="Captain">C</span>
             </div>
             <div
               v-for="i in row.max - row.picks.length"
@@ -172,15 +243,15 @@ function nextFixtureForTeam(team) {
                   class="fantasy-player-card relative"
                 >
                   <div
-                    class="jersey jersey-kit jersey-bench text-2.5xs d-flex align-items-center justify-content-center text-white fw-bold"
+                    class="jersey jersey-kit jersey-bench text-2.5xs d-flex align-items-center justify-content-center text-white fw-bold jersey-with-points"
                     :style="{ backgroundImage: `url(${kitImage})` }"
                   >
-                    <template v-if="showGameweekPoints">{{ playerPoints(pick) }}</template>
-                    <template v-else>{{ pick.player?.jerseyNumber ?? '—' }}</template>
                   </div>
                   <div class="name text-xs">{{ pick.player?.name }}</div>
                   <div class="meta text-2.5xs text-white/80">{{ teamAbbr(pick.player?.team) }}<template v-if="nextFixtureForTeam(pick.player?.team)"> · {{ nextFixtureForTeam(pick.player?.team) }}</template></div>
-                  <div class="points text-2.5xs">{{ playerPoints(pick) }} {{ showGameweekPoints ? 'GW pts' : 'pts' }}</div>
+                  <div class="points-pill" :title="showGameweekPoints ? 'Gameweek points' : 'Points earned'">
+                    {{ playerPoints(pick) }} {{ showGameweekPoints ? 'GW' : 'pts' }}
+                  </div>
                 </div>
                 <div
                   v-for="i in 1 - picksBySlot(row.slot).length"
@@ -213,10 +284,17 @@ function nextFixtureForTeam(team) {
               class="flex items-center gap-2 px-3 py-2 rounded-lg border border-[var(--fp-border)]"
               style="background: var(--fp-bg-elevated);"
             >
-              <span class="text-xs font-semibold text-[var(--fp-text-muted)] w-7" title="Jersey">No. {{ pick.player?.jerseyNumber ?? '—' }}</span>
+              <div
+                class="jersey jersey-kit d-flex align-items-center justify-content-center text-white fw-bold shrink-0"
+                :style="{ backgroundImage: `url(${kitImage})`, width: '32px', height: '32px' }"
+                title="Kit"
+              />
               <span class="text-sm font-medium text-white">{{ pick.player?.name }}</span>
               <span class="text-xs text-[var(--fp-text-muted)]">{{ pick.player?.position }}</span>
-              <span class="text-xs text-[var(--fp-text-muted)]">{{ formatPrice(pick.player?.price) }} · {{ playerPoints(pick) }} {{ showGameweekPoints ? 'GW pts' : 'pts' }}</span>
+              <span class="text-xs text-[var(--fp-text-muted)]">
+                {{ playerPoints(pick) }} {{ showGameweekPoints ? 'GW pts' : 'pts' }}
+                <template v-if="nextFixtureForTeam(pick.player?.team)"> · {{ nextFixtureForTeam(pick.player?.team) }}</template>
+              </span>
             </div>
             <span
               v-for="i in s.max - picksBySlot(s.key).length"
@@ -226,6 +304,22 @@ function nextFixtureForTeam(team) {
               Empty
             </span>
           </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Next gameweek -->
+    <div v-if="showNextGameweek" class="p-4 border-t border-[var(--fp-border)]">
+      <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+        <h3 class="h6 fw-bold text-white mb-0">Next gameweek</h3>
+        <span class="badge bg-primary bg-opacity-25 border border-primary border-opacity-25 text-white">
+          GW{{ nextGameweek }}
+        </span>
+      </div>
+      <div class="d-flex flex-column gap-2 small">
+        <div v-for="fix in mockFixtures" :key="fix.id" class="d-flex align-items-center justify-content-between gap-2 rounded-2 px-3 py-2 border border-white border-opacity-10" style="background: var(--fp-bg-surface);">
+          <span class="text-white text-opacity-75">{{ fix.date }} · {{ fix.time }}</span>
+          <span class="text-white fw-semibold text-end">{{ fix.home }} v {{ fix.away }}</span>
         </div>
       </div>
     </div>
@@ -240,5 +334,106 @@ function nextFixtureForTeam(team) {
   background-repeat: no-repeat;
   border: none;
   text-shadow: 0 0 2px rgba(0, 0, 0, 0.8), 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+
+/* Match Squad pitch branding + equal card sizing */
+.fantasy-pitch {
+  padding-top: 4.25rem;
+  position: relative;
+}
+.pitch-brand {
+  position: absolute;
+  top: 0.85rem;
+  left: 1rem;
+  right: 1rem;
+  height: 2.5rem;
+  border-radius: 0.75rem;
+  background: linear-gradient(90deg, rgba(26, 82, 255, 0.35) 0%, rgba(237, 28, 36, 0.2) 50%, rgba(26, 82, 255, 0.35) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 2;
+}
+.pitch-brand-logo {
+  height: 1.5rem;
+  width: auto;
+  opacity: 0.95;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
+}
+
+.fantasy-player-card {
+  width: 7.25rem;
+}
+@media (min-width: 640px) {
+  .fantasy-player-card {
+    width: 8rem;
+  }
+}
+
+/* Ensure kit is visible in pitch view (leaderboard/my-team) */
+.fantasy-pitch .fantasy-player-card .jersey {
+  width: 3.5rem;
+  height: 3.5rem;
+  margin: 0 auto 0.35rem;
+}
+@media (min-width: 640px) {
+  .fantasy-pitch .fantasy-player-card .jersey {
+    width: 4.5rem;
+    height: 4.5rem;
+    margin: 0 auto 0.45rem;
+  }
+}
+
+.jersey-with-points {
+  position: relative;
+}
+
+/* Points: rounded Safari red pill */
+.fantasy-player-card {
+  position: relative;
+}
+.fantasy-player-card .points-pill {
+  position: absolute;
+  left: 50%;
+  bottom: -0.5rem;
+  transform: translateX(-50%);
+  background: var(--safari-red);
+  color: #fff;
+  border-radius: 9999px;
+  padding: 0.15rem 0.5rem;
+  font-size: 0.625rem;
+  font-weight: 800;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+  white-space: nowrap;
+}
+
+/* Captain badge: on top edge so meta stays readable */
+.captain-badge {
+  position: absolute;
+  top: -0.55rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 900;
+  color: #111827;
+  background: #fbbf24; /* amber */
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+  z-index: 3;
+}
+@media (min-width: 640px) {
+  .fantasy-player-card .points-pill {
+    font-size: 0.7rem;
+    padding: 0.18rem 0.6rem;
+  }
 }
 </style>

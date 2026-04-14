@@ -45,6 +45,16 @@
   --surface-overlay: linear-gradient(180deg, rgba(13, 11, 92, 0.85) 0%, rgba(13, 11, 92, 0.6) 50%, rgba(13, 11, 92, 0.9) 100%);
 }
 
+/* Keep a single palette: expose non-Tailwind aliases too */
+:root {
+  --safari-light-blue: var(--color-safari-light-blue);
+  --safari-dark-blue: var(--color-safari-dark-blue);
+  --safari-red: var(--color-safari-red);
+  --safari-black: var(--color-safari-black);
+  --safari-white: var(--color-safari-white);
+  --die-line-spot: var(--color-die-line-spot);
+}
+
 @import './base.css';
 
 #app {
@@ -99,27 +109,30 @@ button, .btn-primary, .btn-white, .btn-accent, .nav-btn, .fp-pill,
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 1rem 2rem;
-  border-radius: 8px;
-  font-size: 19px;
+  padding: 0.9rem 1.25rem;
+  border-radius: 10px;
+  font-size: clamp(1rem, 2.8vw, 1.125rem);
   font-weight: 700;
   font-family: 'Rawer', ui-sans-serif, system-ui, sans-serif;
   background: var(--safari-red);
   color: white;
   box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.07);
-  transition: background 0.2s, transform 0.2s;
+  transition: background 0.2s, transform 0.15s;
+  min-height: 2.75rem; /* 44px tap target */
 }
-.btn-primary:hover {
-  background: rgba(237, 28, 36, 0.9);
-  transform: translateY(-2px);
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover {
+    background: rgba(237, 28, 36, 0.9);
+    transform: translateY(-2px);
+  }
 }
 .btn-white {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 1rem 2rem;
-  border-radius: 8px;
-  font-size: 19px;
+  padding: 0.9rem 1.25rem;
+  border-radius: 10px;
+  font-size: clamp(1rem, 2.8vw, 1.125rem);
   font-weight: 700;
   font-family: 'Rawer', ui-sans-serif, system-ui, sans-serif;
   background: #fff;
@@ -127,11 +140,14 @@ button, .btn-primary, .btn-white, .btn-accent, .nav-btn, .fp-pill,
   border: 1px solid #cbd5e1;
   box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
   transition: border-color 0.2s, color 0.2s, transform 0.2s;
+  min-height: 2.75rem; /* 44px tap target */
 }
-.btn-white:hover {
-  border-color: #1a52ff;
-  color: #1a52ff;
-  transform: translateY(-2px);
+@media (hover: hover) and (pointer: fine) {
+  .btn-white:hover {
+    border-color: var(--safari-light-blue);
+    color: var(--safari-light-blue);
+    transform: translateY(-2px);
+  }
 }
 .hover-up-2:hover {
   transform: translateY(-2px);
@@ -151,20 +167,23 @@ button, .btn-primary, .btn-white, .btn-accent, .nav-btn, .fp-pill,
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.5rem 1.25rem;
-  border-radius: 8px;
-  font-size: 18px;
+  padding: 0.65rem 1rem;
+  border-radius: 10px;
+  font-size: 1rem;
   font-weight: 700;
   font-family: 'Rawer', ui-sans-serif, system-ui, sans-serif;
   color: var(--safari-dark-blue);
   border: 1px solid rgba(13, 11, 92, 0.3);
   background: transparent;
   transition: border-color 0.2s, color 0.2s, transform 0.2s;
+  min-height: 2.75rem; /* 44px tap target */
 }
-.btn-accent:hover {
-  border-color: var(--safari-dark-blue);
-  color: var(--safari-dark-blue);
-  transform: translateY(-2px);
+@media (hover: hover) and (pointer: fine) {
+  .btn-accent:hover {
+    border-color: var(--safari-dark-blue);
+    color: var(--safari-dark-blue);
+    transform: translateY(-2px);
+  }
 }
 
 /* Compact nav buttons for header */
@@ -411,7 +430,7 @@ button, .btn-primary, .btn-white, .btn-accent, .nav-btn, .fp-pill,
   width: 1.75rem;   /* 28px */
   height: 1.75rem;
   margin: 0 auto 0.125rem;
-  background: var(--fp-bg-surface);
+  background-color: var(--fp-bg-surface);
   border-radius: var(--radius-sm);
   display: flex;
   align-items: center;
@@ -420,7 +439,7 @@ button, .btn-primary, .btn-white, .btn-accent, .nav-btn, .fp-pill,
   color: var(--fp-text-muted);
 }
 .fantasy-player-card .jersey.jersey-kit {
-  background: transparent;
+  background-color: transparent;
 }
 @media (min-width: 640px) {
   .fantasy-player-card .jersey {

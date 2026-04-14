@@ -1,11 +1,12 @@
 <script setup>
-import { ref, computed, watch } from 'vue'
+import { ref, computed, watch, onMounted, onBeforeUnmount, nextTick } from 'vue'
 import { RouterLink } from 'vue-router'
 import { useSquadStore } from '@/stores/squad'
 import { useUserStore } from '@/stores/user'
 import { mockPlayers, worldCupTeams } from '@/data/players'
 import { currentGameweek, gameweekDeadline, gameweekRange, mockFixtures } from '@/data/fixtures'
 import kitImage from '@/assets/images/kit.png'
+import logoUrl from '@/assets/logo.svg'
 
 const squad = useSquadStore()
 const user = useUserStore()
@@ -22,6 +23,9 @@ const selectedForSub = ref(null) // { playerId, position, slot }
 const substituteError = ref('')
 /** When true, user clicked "Make Transfers" and must remove one player then add a replacement (uses 1 transfer). */
 const transferMode = ref(false)
+/** Transfer summary: player out/in during current transfer action. */
+const transferOut = ref(null) // pick
+const transferIn = ref(null) // player
 
 const positionLabels = {
   GK: 'Goalkeepers',
@@ -76,11 +80,19 @@ function addPlayer(player) {
   const slot = squad.suggestedSlot(player)
   if (slot) {
     const used = squad.addPlayer(player, slot)
-    if (used && transferMode.value) transferMode.value = false
+    if (used && transferMode.value) {
+      transferIn.value = player
+      // Transfer completes when squad is full again
+      if (squad.picks.length === 15) transferMode.value = false
+    }
   }
 }
 
 function removePlayer(playerId) {
+  if (transferMode.value) {
+    transferOut.value = squad.picks.find((p) => p.player?.id === playerId) || null
+    transferIn.value = null
+  }
   squad.removePlayer(playerId)
   if (transferMode.value && squad.picks.length === 14) {
     // Stay in transfer mode; user must pick replacement from list
@@ -133,6 +145,8 @@ function doAutoPick() {
 function confirmTransfers() {
   if (squad.picks.length === 15 && !transferMode.value) {
     transferMode.value = true
+    transferOut.value = null
+    transferIn.value = null
     return
   }
   if (squad.picks.length === 15) transferMode.value = false
@@ -140,6 +154,8 @@ function confirmTransfers() {
 
 function cancelTransferMode() {
   transferMode.value = false
+  transferOut.value = null
+  transferIn.value = null
 }
 
 const BENCH_SLOTS = ['B_GK', 'B_DEF', 'B_MID', 'B_FWD']
@@ -169,6 +185,69 @@ const totalPlayers = 12937745
 function formatPrice(price) {
   const n = Number(price)
   return n % 1 === 0 ? `${n}M` : `${n.toFixed(1)}M`
+}
+
+const nextTransferCost = computed(() => (user.freeTransfersThisWeek > 0 ? 0 : 4))
+
+// Pitch auto-fit (no scrolling): scale pitch to available height
+const pitchWrapperEl = ref(null)
+const pitchEl = ref(null)
+const pitchScale = ref(1)
+let pitchResizeObserver = null
+
+function recomputePitchScale() {
+  const wrap = pitchWrapperEl.value
+  const pitch = pitchEl.value
+  if (!wrap || !pitch) return
+  const available = wrap.clientHeight
+  const natural = pitch.scrollHeight
+  if (!available || !natural) return
+  const s = Math.min(1, available / natural)
+  pitchScale.value = Number(s.toFixed(3))
+}
+
+const pitchScaleStyle = computed(() => ({
+  transform: `scale(${pitchScale.value})`,
+  transformOrigin: 'top center',
+}))
+
+function onWindowResize() {
+  recomputePitchScale()
+}
+
+onMounted(async () => {
+  await nextTick()
+  recomputePitchScale()
+  window.addEventListener('resize', onWindowResize)
+  if (typeof ResizeObserver !== 'undefined') {
+    pitchResizeObserver = new ResizeObserver(() => recomputePitchScale())
+    if (pitchWrapperEl.value) pitchResizeObserver.observe(pitchWrapperEl.value)
+    if (pitchEl.value) pitchResizeObserver.observe(pitchEl.value)
+  }
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('resize', onWindowResize)
+  if (pitchResizeObserver) {
+    pitchResizeObserver.disconnect()
+    pitchResizeObserver = null
+  }
+})
+
+function autoPickReplacement() {
+  if (!transferMode.value) return
+  if (squad.locked) return
+  if (squad.picks.length !== 14) return
+
+  const budget = user.remainingBudget
+  const eligible = playerPool.value.filter((p) => {
+    const slot = squad.suggestedSlot(p)
+    return !!slot && p.price <= budget
+  })
+  if (eligible.length === 0) return
+
+  const pick = eligible[Math.floor(Math.random() * eligible.length)]
+  addPlayer(pick)
 }
 
 /** Team abbreviation for display (e.g. "United States" → "USA") */
@@ -249,15 +328,22 @@ watch(() => squad.picks.length, (len) => {
                       class="flex items-center gap-3 py-3.5 sm:py-3 px-4 rounded-lg hover:bg-[var(--fp-bg-surface)] transition text-sm min-h-13 sm:min-h-0"
                     >
                       <div
-                        class="jersey-kit-sm shrink-0 flex items-center justify-center text-xs font-bold text-[var(--fp-text-muted)] border border-[var(--fp-border)] rounded"
-                        style="background: var(--fp-bg-surface); min-width: 2rem; min-height: 2rem;"
-                        :title="`Jersey ${player.jerseyNumber ?? '—'}`"
+                        class="jersey-kit-sm shrink-0 border border-[var(--fp-border)] rounded"
+                        :style="{
+                          backgroundImage: `url(${kitImage})`,
+                          backgroundColor: 'transparent',
+                          backgroundSize: 'contain',
+                          backgroundPosition: 'center',
+                          backgroundRepeat: 'no-repeat',
+                          minWidth: '2rem',
+                          minHeight: '2rem',
+                        }"
+                        title="Kit"
                       >
-                        {{ player.jerseyNumber ?? '—' }}
                       </div>
                       <div class="min-w-0 flex-1">
                         <div class="font-medium text-white truncate text-xs">{{ player.name }}</div>
-                        <div class="text-2.5xs text-[var(--fp-text-muted)]">{{ player.position }} · No. {{ player.jerseyNumber ?? '—' }} <span class="opacity-75">· {{ player.team }}</span></div>
+                        <div class="text-2.5xs text-[var(--fp-text-muted)]">{{ player.position }} <span class="opacity-75">· {{ player.team }}</span></div>
                       </div>
                       <span class="text-2.5xs text-[var(--fp-text-secondary)] shrink-0" title="Price for budget">{{ formatPrice(player.price) }}</span>
                       <span class="text-2.5xs font-semibold text-[var(--fp-blue)] shrink-0 text-right" title="Points earned">{{ player.points ?? 0 }} pts</span>
@@ -305,6 +391,51 @@ watch(() => squad.picks.length, (len) => {
                 <span class="badge bg-primary bg-opacity-25 text-white border border-primary border-opacity-50">Free Hit Play</span>
                 <span class="badge bg-primary bg-opacity-25 text-white border border-primary border-opacity-50">Bench Boost Play</span>
               </div>
+              <div v-if="transferMode" class="alert alert-warning py-2 small mb-4">
+                <div class="d-flex align-items-start justify-content-between gap-3">
+                  <div>
+                    <div class="fw-semibold">Transfer mode</div>
+                    <div class="text-dark text-opacity-75">
+                      Free transfers left: <strong>{{ user.freeTransfersThisWeek }}</strong>.
+                      <template v-if="nextTransferCost > 0">
+                        This transfer will cost <strong>{{ nextTransferCost }} pts</strong>.
+                      </template>
+                      <template v-else>
+                        This transfer is free.
+                      </template>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div v-if="transferMode && (transferOut || transferIn)" class="rounded-2 p-3 mb-4 border border-white border-opacity-25" style="background: var(--fp-bg-surface);">
+                <div class="d-flex flex-column gap-2">
+                  <div v-if="transferOut" class="d-flex align-items-center justify-content-between gap-3">
+                    <div class="d-flex align-items-center gap-2 min-w-0">
+                      <div class="jersey jersey-kit d-flex align-items-center justify-content-center text-white fw-bold" :style="{ backgroundImage: `url(${kitImage})`, width: '44px', height: '44px' }">
+                        {{ transferOut.player?.jerseyNumber ?? '—' }}
+                      </div>
+                      <div class="min-w-0">
+                        <div class="small fw-semibold text-white text-truncate">OUT: {{ transferOut.player?.name }}</div>
+                        <div class="text-2.5xs text-white text-opacity-70">{{ formatPrice(transferOut.player?.price) }} · {{ transferOut.player?.points ?? 0 }} pts</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div v-if="transferIn" class="d-flex align-items-center justify-content-between gap-3">
+                    <div class="d-flex align-items-center gap-2 min-w-0">
+                      <div class="jersey jersey-kit d-flex align-items-center justify-content-center text-white fw-bold" :style="{ backgroundImage: `url(${kitImage})`, width: '44px', height: '44px' }">
+                        {{ transferIn.jerseyNumber ?? '—' }}
+                      </div>
+                      <div class="min-w-0">
+                        <div class="small fw-semibold text-white text-truncate">IN: {{ transferIn.name }}</div>
+                        <div class="text-2.5xs text-white text-opacity-70">{{ formatPrice(transferIn.price) }} · {{ transferIn.points ?? 0 }} pts</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div v-if="transferOut && !transferIn" class="text-2.5xs text-white text-opacity-70">
+                    Now pick a replacement from the player list.
+                  </div>
+                </div>
+              </div>
               <div class="row g-2 g-sm-3">
                 <div class="col-6 col-sm-3">
                   <div class="rounded-2 p-3 bg-primary bg-opacity-25 border border-primary border-opacity-50">
@@ -327,14 +458,16 @@ watch(() => squad.picks.length, (len) => {
                 <div class="col-6 col-sm-3">
                   <div class="rounded-2 p-3 border border-white border-opacity-25">
                     <span class="small d-block text-[var(--fp-text-muted)] mb-1">Cost</span>
-                    <span class="small fw-bold text-white">0 pts</span>
+                    <span class="small fw-bold" :class="nextTransferCost > 0 ? 'text-danger' : 'text-white'">
+                      {{ transferMode ? `${nextTransferCost} pts` : '0 pts' }}
+                    </span>
                   </div>
                 </div>
               </div>
             </div>
 
             <!-- Pitch View -->
-            <div v-show="viewMode === 'pitch'" class="p-5 sm:p-7 py-6 sm:py-8 overflow-x-auto">
+            <div v-show="viewMode === 'pitch'" class="p-4 sm:p-5 py-4 sm:py-5 overflow-x-auto pitch-view-scroll">
               <p
                 v-if="selectedForSub"
                 class="mb-3 text-sm text-[var(--fp-blue)]"
@@ -342,56 +475,69 @@ watch(() => squad.picks.length, (len) => {
                 Click a starting XI player to swap with {{ squad.picks.find(p => p.player?.id === selectedForSub.playerId)?.player?.name }} (formation may change).
               </p>
               <p v-if="substituteError" class="mb-3 text-sm text-danger">{{ substituteError }}</p>
-              <div class="fantasy-pitch">
-                <div class="fantasy-pitch-lines" aria-hidden="true" />
-                <div class="relative grid gap-3 sm:gap-4 py-4 sm:py-6">
-                  <div v-for="row in pitchRows" :key="row.slot" class="flex flex-wrap justify-center gap-1.5 sm:gap-2 md:gap-3">
+              <div ref="pitchWrapperEl" class="pitch-fit-wrapper">
+                <div ref="pitchEl" class="fantasy-pitch" :style="pitchScaleStyle">
+                  <div class="pitch-brand" aria-hidden="true">
+                    <img :src="logoUrl" alt="" class="pitch-brand-logo" />
+                  </div>
+                  <div class="fantasy-pitch-lines" aria-hidden="true" />
+                  <div class="relative grid gap-3 sm:gap-4 py-4 sm:py-6">
                     <div
-                      v-for="pick in row.picks"
-                      :key="pick.player?.id"
-                      role="button"
-                      tabindex="0"
-                      class="fantasy-player-card relative"
-                      :class="{ 'ring-2 ring-[var(--fp-blue)] cursor-pointer': selectedForSub }"
-                      @click="selectedForSub ? confirmSubstitute(pick) : null"
-                      @keydown.enter="selectedForSub ? confirmSubstitute(pick) : null"
-                      @keydown.space.prevent="selectedForSub ? confirmSubstitute(pick) : null"
+                      v-for="row in pitchRows"
+                      :key="row.slot"
+                      class="flex flex-wrap justify-center gap-1.5 sm:gap-2 md:gap-3"
                     >
-                      <button
-                        v-if="!squad.locked && !selectedForSub"
-                        type="button"
-                        class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-[var(--fp-red)] text-white flex items-center justify-center text-xs hover:opacity-90"
-                        aria-label="Remove"
-                        @click.stop="removePlayer(pick.player?.id)"
-                      >
-                        ×
-                      </button>
                       <div
-                        class="jersey jersey-kit d-flex align-items-center justify-content-center text-white fw-bold"
-                        :style="{ backgroundImage: `url(${kitImage})` }"
-                        title="Jersey number"
+                        v-for="pick in row.picks"
+                        :key="pick.player?.id"
+                        role="button"
+                        tabindex="0"
+                        class="fantasy-player-card relative"
+                        :class="{ 'ring-2 ring-[var(--fp-blue)] cursor-pointer': selectedForSub }"
+                        @click="selectedForSub ? confirmSubstitute(pick) : null"
+                        @keydown.enter="selectedForSub ? confirmSubstitute(pick) : null"
+                        @keydown.space.prevent="selectedForSub ? confirmSubstitute(pick) : null"
                       >
-                        {{ pick.player?.jerseyNumber ?? '—' }}
+                        <button
+                          v-if="!squad.locked && !selectedForSub"
+                          type="button"
+                          class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-[var(--fp-red)] text-white flex items-center justify-content-center text-xs hover:opacity-90"
+                          aria-label="Remove"
+                          @click.stop="removePlayer(pick.player?.id)"
+                        >
+                          ×
+                        </button>
+                        <div
+                          class="jersey jersey-kit d-flex align-items-center justify-content-center text-white fw-bold jersey-with-points"
+                          :style="{ backgroundImage: `url(${kitImage})` }"
+                          title="Kit"
+                        >
+                        </div>
+                        <div class="name">{{ pick.player?.name }}</div>
+                        <div class="meta text-2.5xs">
+                          {{ teamAbbr(pick.player?.team) }}
+                          <template v-if="nextFixtureForTeam(pick.player?.team)">· {{ nextFixtureForTeam(pick.player?.team) }}</template>
+                        </div>
+                        <div class="price text-2.5xs">{{ formatPrice(pick.player?.price) }}</div>
+                      <div class="points-pill" title="Points earned">
+                        {{ pick.player?.points ?? 0 }} pts
                       </div>
-                      <div class="name">{{ pick.player?.name }}</div>
-                      <div class="meta text-2.5xs">{{ teamAbbr(pick.player?.team) }} <template v-if="nextFixtureForTeam(pick.player?.team)">· {{ nextFixtureForTeam(pick.player?.team) }}</template></div>
-                      <div class="price text-2.5xs">{{ formatPrice(pick.player?.price) }}</div>
-                      <div class="points text-2.5xs">{{ pick.player?.points ?? 0 }} pts</div>
-                    </div>
-                    <div
-                      v-for="i in row.max - row.picks.length"
-                      :key="`empty-${row.slot}-${i}`"
-                      class="fantasy-player-card opacity-50 border-dashed"
-                    >
+                      <span v-if="pick.isCaptain" class="captain-badge" aria-label="Captain">C</span>
+                      </div>
                       <div
-                        class="jersey jersey-kit jersey-empty d-flex align-items-center justify-content-center text-white text-opacity-50"
-                        :style="{ backgroundImage: `url(${kitImage})` }"
-                      >—</div>
-                      <div class="name text-[var(--fp-text-muted)]">Empty</div>
-                      <div class="meta text-[var(--fp-text-muted)] text-2.5xs">—</div>
+                        v-for="i in row.max - row.picks.length"
+                        :key="`empty-${row.slot}-${i}`"
+                        class="fantasy-player-card opacity-50 border-dashed"
+                      >
+                        <div
+                          class="jersey jersey-kit jersey-empty d-flex align-items-center justify-content-center text-white text-opacity-50"
+                          :style="{ backgroundImage: `url(${kitImage})` }"
+                        >—</div>
+                        <div class="name text-[var(--fp-text-muted)]">Empty</div>
+                        <div class="meta text-[var(--fp-text-muted)] text-2.5xs">—</div>
+                      </div>
                     </div>
                   </div>
-                </div>
                 <!-- Bench: one substitute per position -->
                 <div class="mt-5 pt-5 border-t border-white/20">
                   <div class="text-xs font-semibold uppercase tracking-wide text-white/70 mb-3">Bench (1 per position)</div>
@@ -423,15 +569,17 @@ watch(() => squad.picks.length, (len) => {
                             {{ selectedForSub?.playerId === pick.player?.id ? 'Cancel' : 'Sub' }}
                           </button>
                           <div
-                            class="jersey jersey-kit jersey-bench text-2.5xs d-flex align-items-center justify-content-center text-white fw-bold"
+                            class="jersey jersey-kit jersey-bench text-2.5xs d-flex align-items-center justify-content-center text-white fw-bold jersey-with-points"
                             :style="{ backgroundImage: `url(${kitImage})` }"
                           >
-                            {{ pick.player?.jerseyNumber ?? '—' }}
                           </div>
                           <div class="name text-xs">{{ pick.player?.name }}</div>
                           <div class="meta text-2.5xs text-white/80">{{ teamAbbr(pick.player?.team) }} <template v-if="nextFixtureForTeam(pick.player?.team)">· {{ nextFixtureForTeam(pick.player?.team) }}</template></div>
                           <div class="price text-2.5xs">{{ formatPrice(pick.player?.price) }}</div>
-                          <div class="points text-2.5xs">{{ pick.player?.points ?? 0 }} pts</div>
+                          <div class="points-pill" title="Points earned">
+                            {{ pick.player?.points ?? 0 }} pts
+                          </div>
+                          <span v-if="pick.isCaptain" class="captain-badge" aria-label="Captain">C</span>
                         </div>
                         <div
                           v-for="i in 1 - picksBySlot(row.slot).length"
@@ -446,9 +594,10 @@ watch(() => squad.picks.length, (len) => {
                 </div>
               </div>
             </div>
+            </div>
 
             <!-- List View (compact list of picks by slot) -->
-            <div v-show="viewMode === 'list'" class="p-5 sm:p-6 py-6 sm:py-7">
+            <div v-show="viewMode === 'list'" class="p-4 sm:p-5 py-4 sm:py-5 list-view-scroll">
               <div class="d-flex flex-column gap-4">
                 <div
                   v-for="s in slots"
@@ -464,7 +613,11 @@ watch(() => squad.picks.length, (len) => {
                       class="flex items-center gap-2 px-3 py-2 rounded-lg border border-[var(--fp-border)]"
                       style="background: var(--fp-bg-elevated);"
                     >
-                      <span class="text-xs font-semibold text-[var(--fp-text-muted)]" title="Jersey">No. {{ pick.player?.jerseyNumber ?? '—' }}</span>
+                      <div
+                        class="jersey jersey-kit d-flex align-items-center justify-content-center text-white fw-bold shrink-0"
+                        :style="{ backgroundImage: `url(${kitImage})`, width: '32px', height: '32px' }"
+                        title="Safari jersey"
+                      />
                       <span class="text-sm font-medium text-white">{{ pick.player?.name }}</span>
                       <span class="text-xs text-[var(--fp-text-muted)]">{{ pick.player?.position }}</span>
                       <span class="text-xs text-[var(--fp-text-muted)]">{{ formatPrice(pick.player?.price) }} · {{ pick.player?.points ?? 0 }} pts</span>
@@ -497,6 +650,16 @@ watch(() => squad.picks.length, (len) => {
                 <p class="small text-primary order-first order-sm-0 w-100 mb-0 me-sm-2">
                   {{ squad.picks.length === 15 ? 'Click a player in your squad to remove, then pick a replacement from the list.' : 'Pick a replacement from the list below.' }}
                 </p>
+                <button
+                  v-if="squad.picks.length === 14"
+                  type="button"
+                  class="btn btn-primary btn-sm"
+                  :disabled="squad.locked"
+                  title="Auto pick a valid replacement"
+                  @click="autoPickReplacement"
+                >
+                  Auto pick replacement
+                </button>
                 <button type="button" class="btn btn-outline-secondary btn-sm" @click="cancelTransferMode">Cancel</button>
               </template>
               <template v-else>
@@ -573,10 +736,11 @@ watch(() => squad.picks.length, (len) => {
 /* Same height as squad on desktop; list scrolls */
 @media (min-width: 992px) {
   .squad-section {
-    max-height: 85vh;
+    /* Match the pitch area so columns stay equal height */
+    height: 54rem;
   }
   .squad-aside {
-    max-height: 85vh;
+    height: 100%;
   }
 }
 /* On mobile, cap left panel height so list is scrollable */
@@ -584,6 +748,133 @@ watch(() => squad.picks.length, (len) => {
   .squad-aside {
     max-height: 70vh;
   }
+}
+
+/* Ensure the pitch/list sections can scroll vertically inside the 85vh layout */
+.pitch-view-scroll,
+.list-view-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  /* pitch should fit without internal scroll */
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Wrapper that constrains pitch height; pitch scales to fit */
+.pitch-fit-wrapper {
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+}
+
+/* Pitch view: make jersey (kit) clearly visible */
+.fantasy-pitch .fantasy-player-card .jersey {
+  width: 3.5rem;   /* was ~1.75rem */
+  height: 3.5rem;
+  margin: 0 auto 0.35rem;
+  font-size: 0.75rem; /* jersey number size */
+}
+@media (min-width: 640px) {
+  .fantasy-pitch .fantasy-player-card .jersey {
+    width: 4.5rem; /* was ~2.25rem */
+    height: 4.5rem;
+    margin: 0 auto 0.45rem;
+    font-size: 0.875rem;
+  }
+}
+
+/* Points badge on jersey (instead of blue points line) */
+.fantasy-pitch .fantasy-player-card .jersey-with-points {
+  position: relative;
+}
+
+/* Points: rounded Safari red pill (reference style) */
+.fantasy-pitch .fantasy-player-card {
+  position: relative;
+}
+.fantasy-pitch .fantasy-player-card .points-pill {
+  position: absolute;
+  left: 50%;
+  bottom: -0.5rem;
+  transform: translateX(-50%);
+  background: var(--safari-red);
+  color: #fff;
+  border-radius: 9999px;
+  padding: 0.15rem 0.5rem;
+  font-size: 0.625rem;
+  font-weight: 800;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+  white-space: nowrap;
+}
+@media (min-width: 640px) {
+  .fantasy-pitch .fantasy-player-card .points-pill {
+    font-size: 0.7rem;
+    padding: 0.18rem 0.6rem;
+  }
+}
+
+/* Captain badge: on top edge so meta stays readable */
+.fantasy-pitch .fantasy-player-card .captain-badge {
+  position: absolute;
+  top: -0.55rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 900;
+  color: #111827;
+  background: #fbbf24;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+  z-index: 3;
+}
+
+/* Make the pitch tall enough to show full roster at common sizes */
+.fantasy-pitch {
+  min-height: 46rem;
+  padding-top: 4.25rem; /* room for pitch branding strip */
+}
+@media (min-width: 640px) {
+  .fantasy-pitch {
+    min-height: 50rem;
+    padding-top: 4.5rem;
+  }
+}
+@media (min-width: 992px) {
+  .fantasy-pitch {
+    min-height: 54rem;
+    padding-top: 4.75rem;
+  }
+}
+
+.pitch-brand {
+  position: absolute;
+  top: 0.85rem;
+  left: 1rem;
+  right: 1rem;
+  height: 2.5rem;
+  border-radius: 0.75rem;
+  background: linear-gradient(90deg, rgba(26, 82, 255, 0.35) 0%, rgba(237, 28, 36, 0.2) 50%, rgba(26, 82, 255, 0.35) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 2;
+}
+.pitch-brand-logo {
+  height: 1.5rem;
+  width: auto;
+  opacity: 0.95;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
 }
 /* Safari kit image – no solid background, kit only */
 .jersey-kit {
