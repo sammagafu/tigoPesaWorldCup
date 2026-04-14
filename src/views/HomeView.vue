@@ -21,11 +21,10 @@ import bgWeb from '@/assets/bg/bg-web.jpg'
       <div class="position-absolute top-0 start-0 w-100 h-100 home-hero-overlay" aria-hidden="true" />
       <div class="position-relative z-1 container text-center py-5 py-md-5 px-4">
         <h2 id="hero-heading" class="display-4 display-lg-1 fw-bold text-white mb-3 mb-md-4">
-          Compete. Win. Celebrate.
+          Celebrate every win.
         </h2>
         <p class="lead text-white text-opacity-90 mb-4 mb-md-5 px-2">
-          The World Cup happens once every four years.
-          Don't just watch it — be part of it
+          Build your Safari Fantasy squad, climb the leaderboard, and celebrate matchday moments with your crew.
         </p>
         <div class="d-flex flex-column flex-sm-row flex-wrap justify-content-center gap-3">
           <RouterLink to="/squad" class="btn btn-primary btn-lg px-4 py-3">
@@ -135,9 +134,9 @@ import bgWeb from '@/assets/bg/bg-web.jpg'
       <h2 id="how-it-works-heading" class="h4 fw-bold text-white text-center mb-4 mb-md-5">How it works</h2>
       <div class="row g-4">
         <div v-for="card in [
-          { title: 'Pick your squad', body: '15 players, 100M budget. 1 GK, 4 DEF, 4 MID, 2 FWD + 4 bench.' },
-          { title: 'Compete & predict', body: 'Set captain, use chips, predict Man of the Match. Points every matchday.' },
-          { title: 'Win rewards', body: 'Climb the leaderboard. Redeem vouchers at partner bars. 21+ only.' },
+          { title: 'Pick your squad', body: 'Choose 15 players within your 100M budget and get matchday-ready.' },
+          { title: 'Play for bragging rights', body: 'Set your captain, make predictions, and rack up points with every fixture.' },
+          { title: 'Celebrate the wins', body: 'Climb the leaderboard and unlock rewards with Safari at partner bars.' },
         ]" :key="card.title" class="col-12 col-md-6 col-lg-4">
           <div class="card border border-white border-opacity-10 h-100">
             <div class="card-body">
