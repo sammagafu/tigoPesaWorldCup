@@ -1,9 +1,9 @@
-/* Safari World Cup brand palette (CMYK → HEX for web) */
+/* Mix by Yas World Cup campaign palette */
 :root {
   /* Brand primaries */
-  --safari-light-blue: #1a52ff;   /* 90/68/0/0 – Pantone 2728C */
-  --safari-dark-blue: #0d0b5c;   /* 100/95/5/39 – Pantone 2758C */
-  --safari-red: #ed1c24;         /* 0/100/100/0 – Pantone 485C */
+  --safari-light-blue: #ffd100;
+  --safari-dark-blue: #083a78;
+  --safari-red: #f7a829;
   --safari-black: #000000;       /* 0/0/0/100 */
   --safari-white: #ffffff;       /* 0/0/0/0 */
   --die-line-spot: #ff00ff;      /* 0/100/0/0 – print die line */
@@ -23,12 +23,12 @@
   --vt-c-divider-dark-2: rgba(255, 255, 255, 0.1);
 
   --vt-c-text-light-1: var(--safari-dark-blue);
-  --vt-c-text-light-2: rgba(13, 11, 92, 0.7);
+  --vt-c-text-light-2: rgba(8, 58, 120, 0.7);
   --vt-c-text-dark-1: var(--safari-white);
   --vt-c-text-dark-2: rgba(255, 255, 255, 0.85);
 }
 
-/* Semantic colors – branded Safari blue only (no dark/light mode) */
+/* Semantic colors – Mix by Yas navy/yellow only (no dark/light mode) */
 :root {
   --color-background: var(--safari-dark-blue);
   --color-background-soft: var(--vt-c-black-soft);
@@ -69,7 +69,7 @@ body {
     sans-serif;
   font-size: 17px;
   font-weight: 500;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;

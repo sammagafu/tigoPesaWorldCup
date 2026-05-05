@@ -6,7 +6,7 @@ const routes = [
     path: '/',
     name: 'home',
     component: () => import('@/views/HomeView.vue'),
-    meta: { title: 'Safari World Cup Fantasy' },
+    meta: { title: 'Mix by Yas World Cup Fantasy' },
   },
   {
     path: '/squad',
@@ -60,7 +60,7 @@ const routes = [
     path: '/follow',
     name: 'follow',
     component: () => import('@/views/FollowAccountsView.vue'),
-    meta: { title: 'Follow Safari' },
+    meta: { title: 'Follow Mix by Yas' },
   },
   {
     path: '/create-team-name',
@@ -146,7 +146,7 @@ router.beforeEach((to, from, next) => {
 })
 
 router.afterEach((to) => {
-  document.title = to.meta.title ? `${to.meta.title} | Safari Fantasy` : 'Safari World Cup Fantasy'
+  document.title = to.meta.title ? `${to.meta.title} | Mix by Yas Fantasy` : 'Mix by Yas World Cup Fantasy'
 })
 
 export default router

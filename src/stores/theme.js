@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia'
 
-const STORAGE_KEY = 'safari-theme'
+const STORAGE_KEY = 'mixbyyas-theme'
 
 export const useThemeStore = defineStore('theme', {
   state: () => ({

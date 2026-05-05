@@ -97,11 +97,11 @@ const predictionWinners = computed(() => {
   const summary = predictionResultsSummary.value
   const yourPoints = summary.correctScores * 3 + summary.correctMotm * 5
   return [
-    { rank: 1, manager: 'Safari Star', correctScores: 4, correctMotm: 3, points: 28 },
-    { rank: 2, manager: 'World Cup Wizard', correctScores: 3, correctMotm: 4, points: 26 },
+    { rank: 1, manager: 'Kibabe Captain', correctScores: 4, correctMotm: 3, points: 28 },
+    { rank: 2, manager: 'Tuma Tactician', correctScores: 3, correctMotm: 4, points: 26 },
     { rank: 3, manager: 'Fan One', correctScores: 3, correctMotm: 3, points: 24 },
     { rank: 4, manager: 'You', correctScores: summary.correctScores, correctMotm: summary.correctMotm, points: yourPoints },
-    { rank: 5, manager: 'Bar Regular', correctScores: 2, correctMotm: 2, points: 16 },
+    { rank: 5, manager: 'Vibanda Kings', correctScores: 2, correctMotm: 2, points: 16 },
   ]
 })
 </script>
@@ -112,7 +112,7 @@ const predictionWinners = computed(() => {
       <div>
         <h1 class="h3 fw-bold text-white mb-2">Predictions</h1>
         <p class="text-white text-opacity-80 mb-0">
-          Predict the score and Man of the Match for each fixture. Make your picks before the deadline.
+          Predict scores and Man of the Match, then use Mixx during live moments to enter campaign draws.
         </p>
       </div>
       <a
@@ -133,7 +133,7 @@ const predictionWinners = computed(() => {
           <span>Deadline: {{ gameweekDeadline }}</span>
         </div>
       </div>
-      <p class="px-4 py-2 small text-white text-opacity-60 mb-0">All times are shown in your local time</p>
+      <p class="px-4 py-2 small text-white text-opacity-60 mb-0">Tuma. Lipa. Ushinde. All times are shown in your local time.</p>
 
       <ul class="list-group list-group-flush">
         <li
@@ -322,7 +322,7 @@ const predictionWinners = computed(() => {
     <div id="prediction-winners" class="card border border-white border-opacity-10 mt-4 overflow-hidden">
       <div class="card-header bg-transparent border-white border-opacity-10 py-3 px-4">
         <h2 class="h6 fw-bold text-white mb-0">Prediction winners</h2>
-        <p class="small text-white text-opacity-70 mb-0 mt-1">Top predictors by correct scores &amp; MOTM (Gameweek {{ gameweek }})</p>
+        <p class="small text-white text-opacity-70 mb-0 mt-1">Top predictors by correct scores, MOTM, and match-day momentum (Gameweek {{ gameweek }})</p>
       </div>
       <div class="table-responsive">
         <table class="table table-dark table-hover mb-0">

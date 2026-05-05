@@ -24,7 +24,7 @@ const leagueStore = useLeagueStore()
           </div>
           <RouterLink
             :to="`/admin/leagues/${league.id}/share`"
-            class="font-display px-5 py-2.5 rounded-lg text-sm font-bold bg-safari-light-blue text-white hover:opacity-90 transition w-fit"
+            class="font-display px-5 py-2.5 rounded-lg text-sm font-bold bg-safari-light-blue text-safari-dark-blue hover:opacity-90 transition w-fit"
           >
             Share code
           </RouterLink>
@@ -36,7 +36,7 @@ const leagueStore = useLeagueStore()
       <p class="text-text-muted mb-4">No leagues yet.</p>
       <RouterLink
         to="/admin/leagues/create"
-        class="font-display inline-flex px-5 py-2.5 rounded-lg text-sm font-bold bg-safari-light-blue text-white hover:opacity-90 transition"
+        class="font-display inline-flex px-5 py-2.5 rounded-lg text-sm font-bold bg-safari-light-blue text-safari-dark-blue hover:opacity-90 transition"
       >
         Create your first league
       </RouterLink>

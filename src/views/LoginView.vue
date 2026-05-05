@@ -34,10 +34,10 @@ function loginWith(provider) {
               <p class="small text-white text-opacity-70 text-uppercase tracking-wide mb-4">Step 1 — Sign up</p>
 
               <h1 class="h4 fw-bold text-white mb-2">
-                Join Safari Fantasy
+                Join Mix by Yas Fantasy
               </h1>
               <p class="text-white text-opacity-85 mb-4">
-                Sign in to build your squad, make predictions, and compete for rewards at partner bars.
+                Sign in to build your squad, make predictions, and turn every match-day Mixx transaction into a chance to win.
               </p>
 
               <div class="d-flex flex-column flex-sm-row flex-wrap gap-3 justify-content-center mb-4">
@@ -80,7 +80,7 @@ function loginWith(provider) {
 
               <hr class="border-white border-opacity-25 my-4" />
               <p class="small text-white text-opacity-80 text-center">
-                By continuing you agree to our <span class="text-decoration-underline">Terms & Conditions</span> and confirm you are 18+. Drink responsibly.
+                By continuing you agree to the campaign <span class="text-decoration-underline">Terms & Conditions</span> and confirm you are 18+.
               </p>
               <p class="small text-center text-white text-opacity-50 mt-3 mb-0">
                 Demo mode — no real authentication

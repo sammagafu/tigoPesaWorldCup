@@ -1,4 +1,6 @@
-# safari-worldcup-fantasy-app
+# mixbyyas-worldcup-fantasy-app
+
+World Cup fantasy and match-day transaction experience for the Mix by Yas campaign.
 
 This template should help get you started developing with Vue 3 in Vite.
 
@@ -18,6 +20,8 @@ This template should help get you started developing with Vue 3 in Vite.
 ## Customize configuration
 
 See [Vite Configuration Reference](https://vite.dev/config/).
+
+# tigoPesaWorldCup
 
 ## Project Setup
 

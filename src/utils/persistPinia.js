@@ -1,4 +1,4 @@
-const STORAGE_PREFIX = 'safari:piniastore:'
+const STORAGE_PREFIX = 'mixbyyas:piniastore:'
 
 function safeParse(json) {
   if (!json) return null
@@ -31,4 +31,3 @@ export function createLocalStoragePersistPlugin(options = {}) {
     })
   }
 }
-

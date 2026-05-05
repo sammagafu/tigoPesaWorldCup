@@ -53,7 +53,7 @@ function submit() {
                     v-model="teamNameInput"
                     type="text"
                     class="form-control form-control-lg"
-                    placeholder="e.g. Safari Stars"
+                    placeholder="e.g. Kibabe Stars"
                     maxlength="50"
                     :class="{ 'is-invalid': error }"
                     @input="error = ''"

@@ -28,7 +28,7 @@ function copyCode() {
         </div>
         <button
           type="button"
-          class="font-display py-3 px-6 rounded-lg text-sm font-bold bg-safari-light-blue text-white hover:opacity-90 transition shrink-0"
+          class="font-display py-3 px-6 rounded-lg text-sm font-bold bg-safari-light-blue text-safari-dark-blue hover:opacity-90 transition shrink-0"
           @click="copyCode"
         >
           Copy code

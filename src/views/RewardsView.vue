@@ -2,8 +2,9 @@
 import { ref } from 'vue'
 
 const rewards = ref([
-  { id: 1, type: 'MOTM', description: 'Correct Man of the Match prediction', status: 'Available', bar: null },
-  { id: 2, type: 'Weekly', description: 'Top 10 national this week', status: 'Redeemed', bar: 'Bar Alpha' },
+  { id: 1, type: 'Daily Cash', description: 'Transact during a live match and enter the 1M TZS draw', status: 'Available', bar: null },
+  { id: 2, type: 'Hisense Prize', description: 'Correct score streak plus Mixx app transaction entry', status: 'Redeemed', bar: 'Kariakoo Viewing Zone' },
+  { id: 3, type: 'Mexico Trip', description: 'Grand-prize entry from fantasy play and match-day Mixx usage', status: 'Locked', bar: null },
 ])
 </script>
 
@@ -12,7 +13,7 @@ const rewards = ref([
     <header class="mb-5 mb-md-5">
       <h1 class="h3 fw-bold text-white mb-1">Rewards</h1>
       <p class="text-white text-opacity-80 mb-0">
-        Redeem your vouchers at partner bars. Scan the bar's QR to join their league or redeem. 21+ only.
+        Shabikia Kibabe with Mixx. Lipa, Tuma, and make predictions during matches to unlock daily and grand-prize entries.
       </p>
     </header>
 
@@ -24,7 +25,7 @@ const rewards = ref([
               <th class="border-white border-opacity-10 px-3 py-3 small fw-semibold">Type</th>
               <th class="border-white border-opacity-10 px-3 py-3 small fw-semibold">Description</th>
               <th class="border-white border-opacity-10 px-3 py-3 small fw-semibold">Status</th>
-              <th class="border-white border-opacity-10 px-3 py-3 small fw-semibold">Redeemed at</th>
+              <th class="border-white border-opacity-10 px-3 py-3 small fw-semibold">Activated at</th>
             </tr>
           </thead>
           <tbody>
@@ -34,7 +35,7 @@ const rewards = ref([
               <td class="px-3 py-3">
                 <span
                   class="badge px-2 py-1 small"
-                  :class="r.status === 'Redeemed' ? 'bg-dark text-white' : 'bg-danger'"
+                  :class="r.status === 'Redeemed' ? 'bg-dark text-white' : r.status === 'Locked' ? 'bg-secondary text-white' : 'bg-danger text-dark'"
                 >
                   {{ r.status }}
                 </span>
@@ -48,12 +49,12 @@ const rewards = ref([
 
     <div class="card border border-white border-opacity-10">
       <div class="card-body p-4 p-md-5">
-        <h2 class="h6 fw-bold text-white mb-4">How to redeem</h2>
+        <h2 class="h6 fw-bold text-white mb-4">How to win</h2>
         <ol class="text-white text-opacity-85 small mb-0 ps-3">
-          <li class="mb-2">Get your reward code after winning (MOTM, weekly, or grand).</li>
-          <li class="mb-2">Visit a partner bar and show your code.</li>
-          <li class="mb-2">Bar scans your code; backend verifies and marks as redeemed.</li>
-          <li>Single use only. Play responsibly. 21+.</li>
+          <li class="mb-2">Download and open Mixx Super App before kickoff.</li>
+          <li class="mb-2">Use Mixx to Lipa or Tuma during a match moment.</li>
+          <li class="mb-2">Make your score and Man of the Match predictions in the fantasy app.</li>
+          <li>Instant and daily winners are announced through the app and activation venues.</li>
         </ol>
       </div>
     </div>

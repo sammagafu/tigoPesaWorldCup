@@ -22,7 +22,7 @@ function confirm() {
     return
   }
   if (!termsChecked.value) {
-    error.value = 'Please accept the Terms and Responsible Drinking policy.'
+    error.value = 'Please accept the Terms and Campaign Participation policy.'
     return
   }
   user.confirmAge()
@@ -49,7 +49,7 @@ function confirm() {
 
               <h1 class="h4 fw-bold text-white mb-2">Verify your age</h1>
               <p class="text-white text-opacity-85 mb-4">
-                Safari Fantasy is only available to players aged 18 and over. Please confirm your age and agree to our Responsible Drinking policy.
+                Mix by Yas Fantasy is only available to players aged 18 and over. Please confirm your age and agree to the campaign terms.
               </p>
 
               <form @submit.prevent="confirm">
@@ -79,7 +79,7 @@ function confirm() {
                     I confirm I am 18+ and I accept the
                     <span class="text-primary text-decoration-underline">Terms &amp; Conditions</span>
                     and
-                    <span class="text-primary text-decoration-underline">Responsible Drinking Policy</span>.
+                    <span class="text-primary text-decoration-underline">Campaign Participation Policy</span>.
                   </label>
                 </div>
 
@@ -95,7 +95,7 @@ function confirm() {
               </form>
 
               <p class="small text-center text-white text-opacity-50 mt-4 mb-0">
-                Drink responsibly. This product is only for those who can legally consume alcohol in their country.
+                Play responsibly. Campaign rewards are subject to eligibility and verification.
               </p>
             </div>
           </div>

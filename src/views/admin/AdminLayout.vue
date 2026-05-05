@@ -10,14 +10,14 @@ const route = useRoute()
       <RouterLink
         to="/admin"
         class="font-display px-5 py-2.5 rounded-lg text-sm font-bold transition"
-        :class="route.path === '/admin' ? 'bg-safari-light-blue text-white' : 'bg-surface-elevated text-text-secondary hover:text-white hover:bg-surface'"
+        :class="route.path === '/admin' ? 'bg-safari-light-blue text-safari-dark-blue' : 'bg-surface-elevated text-text-secondary hover:text-white hover:bg-surface'"
       >
         Dashboard
       </RouterLink>
       <RouterLink
         to="/admin/leagues/create"
         class="font-display px-5 py-2.5 rounded-lg text-sm font-bold transition"
-        :class="route.path === '/admin/leagues/create' ? 'bg-safari-light-blue text-white' : 'bg-surface-elevated text-text-secondary hover:text-white hover:bg-surface'"
+        :class="route.path === '/admin/leagues/create' ? 'bg-safari-light-blue text-safari-dark-blue' : 'bg-surface-elevated text-text-secondary hover:text-white hover:bg-surface'"
       >
         Create League
       </RouterLink>

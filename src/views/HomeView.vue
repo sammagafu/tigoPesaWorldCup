@@ -1,160 +1,167 @@
 <script setup>
 import { RouterLink } from 'vue-router'
-import bgMobo from '@/assets/bg/bg-mobo.jpg'
-import bgWeb from '@/assets/bg/bg-web.jpg'
+import logoUrl from '@/assets/images/mix-by-yas-logo.jpg'
+import {
+  activationChannels,
+  ambassadorUniform,
+  campaignMechanics,
+  campaignSlogans,
+} from '@/data/campaign'
 </script>
 
 <template>
   <div>
-    <!-- Hero: full-screen background, overlay, content in container -->
     <section class="home-hero position-relative overflow-hidden" aria-labelledby="hero-heading">
-      <div
-        class="position-absolute top-0 start-0 w-100 h-100 d-md-none"
-        :style="{ backgroundImage: `url(${bgMobo})`, backgroundSize: 'cover', backgroundPosition: 'center' }"
-        aria-hidden="true"
-      />
-      <div
-        class="position-absolute top-0 start-0 w-100 h-100 d-none d-md-block"
-        :style="{ backgroundImage: `url(${bgWeb})`, backgroundSize: 'cover', backgroundPosition: 'center' }"
-        aria-hidden="true"
-      />
-      <div class="position-absolute top-0 start-0 w-100 h-100 home-hero-overlay" aria-hidden="true" />
-      <div class="position-relative z-1 container text-center py-5 py-md-5 px-4">
-        <h2 id="hero-heading" class="display-4 display-lg-1 fw-bold text-white mb-3 mb-md-4">
-          Celebrate every win.
-        </h2>
-        <p class="lead text-white text-opacity-90 mb-4 mb-md-5 px-2">
-          Build your Safari Fantasy squad, climb the leaderboard, and celebrate matchday moments with your crew.
-        </p>
-        <div class="d-flex flex-column flex-sm-row flex-wrap justify-content-center gap-3">
-          <RouterLink to="/squad" class="btn btn-primary btn-lg px-4 py-3">
-            Build a squad
-          </RouterLink>
-          <RouterLink to="/leaderboard" class="btn btn-outline-light btn-lg px-4 py-3">
-            View leaderboard
-          </RouterLink>
-        </div>
-      </div>
-    </section>
+      <div class="home-hero-pattern position-absolute top-0 start-0 w-100 h-100" aria-hidden="true" />
+      <div class="position-relative z-1 container py-5 px-4">
+        <div class="row align-items-center g-5 hero-row">
+          <div class="col-12 col-lg-7">
+            <img :src="logoUrl" class="hero-logo mb-4" alt="Mix by Yas" />
+            <p class="brand-pill mb-3">Mixx Super App - World Cup 2026</p>
+            <h1 id="hero-heading" class="hero-title text-white mb-3">
+              {{ campaignSlogans.primary }}
+            </h1>
+            <p class="lead text-white text-opacity-90 mb-4">
+              Build your fantasy squad, predict the moments, and turn match-day transactions into chances to win.
+            </p>
+            <div class="hero-slogan mb-4">{{ campaignSlogans.action }}</div>
+            <div class="d-flex flex-column flex-sm-row flex-wrap gap-3">
+              <RouterLink to="/squad" class="btn btn-primary btn-lg px-4 py-3">
+                Build a squad
+              </RouterLink>
+              <RouterLink to="/predictions" class="btn btn-outline-light btn-lg px-4 py-3">
+                Predict match moments
+              </RouterLink>
+            </div>
+          </div>
 
-    <!-- Dashboard preview -->
-    <div class="container px-4 py-5 py-md-5">
-    <section class="card border border-white border-opacity-10 mb-5 py-4 py-md-5 px-4" aria-labelledby="dashboard-heading">
-      <h2 id="dashboard-heading" class="visually-hidden">Your fantasy dashboard</h2>
-      <div class="row g-4 g-md-4">
-        <div class="col-12 col-sm-6 col-lg-4">
-          <RouterLink to="/squad" class="card border border-white border-opacity-10 text-decoration-none text-white h-100 transition-all">
-            <div class="card-body text-center py-4">
-              <div class="rounded-2 bg-primary bg-opacity-25 d-inline-flex align-items-center justify-content-center mb-3" style="width: 48px; height: 48px;">
-                <svg class="text-white" style="width: 24px; height: 24px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+          <div class="col-12 col-lg-5">
+            <div class="match-phone mx-auto" aria-label="Mix by Yas campaign app preview">
+              <div class="phone-top d-flex justify-content-between align-items-center">
+                <span>Live Match</span>
+                <span>84'</span>
               </div>
-              <h3 class="h6 fw-bold mb-1">Build your Squad</h3>
-              <p class="small text-white text-opacity-70 mb-0">15 players · 100M</p>
-            </div>
-          </RouterLink>
-        </div>
-        <div class="col-12 col-sm-6 col-lg-4">
-          <RouterLink to="/leaderboard" class="card border border-white border-opacity-10 text-decoration-none text-white h-100">
-            <div class="card-body text-center py-4">
-              <div class="rounded-2 bg-primary bg-opacity-25 d-inline-flex align-items-center justify-content-center mb-3" style="width: 48px; height: 48px;">
-                <svg class="text-white" style="width: 24px; height: 24px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
+              <div class="score-card">
+                <span>Fan XI</span>
+                <strong>2 - 1</strong>
+                <span>Kibabe FC</span>
               </div>
-              <h3 class="h6 fw-bold mb-1">Leaderboard</h3>
-              <p class="small text-white text-opacity-70 mb-0">National & bars</p>
-            </div>
-          </RouterLink>
-        </div>
-        <div class="col-12 col-sm-6 col-lg-4">
-          <RouterLink to="/rewards" class="card border border-white border-opacity-10 text-decoration-none text-white h-100">
-            <div class="card-body text-center py-4">
-              <div class="rounded-2 bg-primary bg-opacity-25 d-inline-flex align-items-center justify-content-center mb-3" style="width: 48px; height: 48px;">
-                <svg class="text-white" style="width: 24px; height: 24px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" /></svg>
+              <div class="transaction-card">
+                <small>Match moment</small>
+                <strong>Lipa Kwa Simu</strong>
+                <span>Automatic draw entry</span>
               </div>
-              <h3 class="h6 fw-bold mb-1">Rewards</h3>
-              <p class="small text-white text-opacity-70 mb-0">Redeem at partners</p>
-            </div>
-          </RouterLink>
-        </div>
-      </div>
-    </section>
-
-    <!-- Stats -->
-    <section class="py-4 py-md-5" aria-labelledby="stats-heading">
-      <h2 id="stats-heading" class="visually-hidden">Platform stats</h2>
-      <div class="row g-4 justify-content-center text-center">
-        <div class="col-6 col-lg-3">
-          <div class="d-flex align-items-center gap-3 justify-content-center">
-            <div class="rounded-2 border border-white border-opacity-25 d-flex align-items-center justify-content-center text-white" style="width: 56px; height: 56px;">
-              <svg style="width: 28px; height: 28px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
-            </div>
-            <div class="text-start">
-              <span class="display-6 fw-bold text-white">+150</span>
-              <p class="small text-white text-opacity-70 mb-0">Partner bars</p>
-            </div>
-          </div>
-        </div>
-        <div class="col-6 col-lg-3">
-          <div class="d-flex align-items-center gap-3 justify-content-center">
-            <div class="rounded-2 border border-white border-opacity-25 d-flex align-items-center justify-content-center text-white" style="width: 56px; height: 56px;">
-              <svg style="width: 24px; height: 24px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
-            </div>
-            <div class="text-start">
-              <span class="display-6 fw-bold text-white">+32</span>
-              <p class="small text-white text-opacity-70 mb-0">Matchdays</p>
-            </div>
-          </div>
-        </div>
-        <div class="col-6 col-lg-3">
-          <div class="d-flex align-items-center gap-3 justify-content-center">
-            <div class="rounded-2 border border-white border-opacity-25 d-flex align-items-center justify-content-center text-white" style="width: 56px; height: 56px;">
-              <svg style="width: 24px; height: 24px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" /></svg>
-            </div>
-            <div class="text-start">
-              <span class="display-6 fw-bold text-white">+500</span>
-              <p class="small text-white text-opacity-70 mb-0">Rewards won</p>
-            </div>
-          </div>
-        </div>
-        <div class="col-6 col-lg-3">
-          <div class="d-flex align-items-center gap-3 justify-content-center">
-            <div class="rounded-2 border border-white border-opacity-25 d-flex align-items-center justify-content-center text-white" style="width: 56px; height: 56px;">
-              <svg style="width: 24px; height: 24px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
-            </div>
-            <div class="text-start">
-              <span class="display-6 fw-bold text-white">+58k</span>
-              <p class="small text-white text-opacity-70 mb-0">Active players</p>
+              <div class="uniform-card">
+                <div class="uniform-mark" aria-hidden="true" />
+                <div>
+                  <small>Ambassador uniform</small>
+                  <strong>Navy blouse. Yellow skirt. White sneakers.</strong>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- How it works -->
-    <section class="py-5" id="key-features" aria-labelledby="how-it-works-heading">
-      <h2 id="how-it-works-heading" class="h4 fw-bold text-white text-center mb-4 mb-md-5">How it works</h2>
-      <div class="row g-4">
-        <div v-for="card in [
-          { title: 'Pick your squad', body: 'Choose 15 players within your 100M budget and get matchday-ready.' },
-          { title: 'Play for bragging rights', body: 'Set your captain, make predictions, and rack up points with every fixture.' },
-          { title: 'Celebrate the wins', body: 'Climb the leaderboard and unlock rewards with Safari at partner bars.' },
-        ]" :key="card.title" class="col-12 col-md-6 col-lg-4">
-          <div class="card border border-white border-opacity-10 h-100">
+    <div class="container px-4 py-5">
+      <section class="row g-4 mb-5" aria-labelledby="mechanics-heading">
+        <div class="col-12 col-lg-4">
+          <p class="brand-pill mb-3">Campaign mechanic</p>
+          <h2 id="mechanics-heading" class="h3 fw-bold text-white mb-3">Every match is a transaction moment.</h2>
+          <p class="text-white text-opacity-80 mb-0">
+            The fantasy layer keeps fans engaged while Mixx Super App drives Lipa, Tuma, bills, and app use during live football.
+          </p>
+        </div>
+        <div v-for="item in campaignMechanics" :key="item.title" class="col-12 col-sm-6 col-lg-2">
+          <div class="card h-100 border border-white border-opacity-10">
             <div class="card-body">
-              <h3 class="h6 fw-bold text-white mb-2">{{ card.title }}</h3>
-              <p class="text-white text-opacity-85 small mb-0">{{ card.body }}</p>
+              <h3 class="h6 fw-bold text-white mb-2">{{ item.title }}</h3>
+              <p class="small text-white text-opacity-80 mb-0">{{ item.body }}</p>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <section class="card border border-white border-opacity-10 mb-5 overflow-hidden" aria-labelledby="dashboard-heading">
+        <div class="card-body p-4 p-md-5">
+          <div class="row g-4 align-items-center">
+            <div class="col-12 col-lg-5">
+              <p class="brand-pill mb-3">Shabikia Kibabe</p>
+              <h2 id="dashboard-heading" class="h3 fw-bold text-white mb-3">A second-screen fantasy app for match day.</h2>
+              <p class="text-white text-opacity-80 mb-4">
+                Fans build teams, make predictions, transact with Mixx, and follow instant winners from bars, vibanda, stores, and roadshows.
+              </p>
+              <RouterLink to="/rewards" class="btn btn-primary px-4 py-3">View rewards</RouterLink>
+            </div>
+            <div class="col-12 col-lg-7">
+              <div class="row g-3">
+                <div class="col-6">
+                  <div class="metric-tile">
+                    <span>Daily cash</span>
+                    <strong>1M TZS</strong>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="metric-tile">
+                    <span>Grand prize</span>
+                    <strong>Mexico trip</strong>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="metric-tile">
+                    <span>Activation</span>
+                    <strong>6+ cities</strong>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="metric-tile">
+                    <span>Second screen</span>
+                    <strong>Predictions</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="row g-4 mb-5" aria-labelledby="activation-heading">
+        <div class="col-12 col-lg-7">
+          <div class="card h-100 border border-white border-opacity-10">
+            <div class="card-body p-4 p-md-5">
+              <h2 id="activation-heading" class="h4 fw-bold text-white mb-4">Campaign activations</h2>
+              <div class="d-flex flex-wrap gap-2">
+                <span v-for="channel in activationChannels" :key="channel" class="activation-chip">
+                  {{ channel }}
+                </span>
+              </div>
+              <p class="text-white text-opacity-80 mt-4 mb-0">
+                QR codes, live winner announcements, MC hype, and ambassador guidance help fans move from cash habits into Mixx app behavior.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-lg-5">
+          <div class="card h-100 border border-white border-opacity-10">
+            <div class="card-body p-4 p-md-5">
+              <h2 class="h4 fw-bold text-white mb-4">Ambassador uniform</h2>
+              <ul class="list-unstyled mb-0 d-grid gap-3">
+                <li v-for="item in ambassadorUniform" :key="item" class="uniform-list-item">
+                  {{ item }}
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   </div>
 </template>
 
 <style scoped>
 .home-hero {
-  min-height: 100vh;
-  min-height: 100dvh;
+  min-height: calc(100vh - 7rem);
   width: 100vw;
   max-width: 100vw;
   position: relative;
@@ -162,14 +169,156 @@ import bgWeb from '@/assets/bg/bg-web.jpg'
   right: 50%;
   margin-left: -50vw;
   margin-right: -50vw;
+  background:
+    radial-gradient(circle at 18% 20%, rgba(255, 209, 0, 0.28), transparent 26rem),
+    linear-gradient(135deg, #041c42 0%, #083a78 52%, #061f45 100%);
 }
-.home-hero-overlay {
-  background: linear-gradient(180deg, rgba(13, 11, 92, 0.85) 0%, rgba(13, 11, 92, 0.6) 50%, rgba(13, 11, 92, 0.9) 100%);
+.hero-row {
+  min-height: calc(100vh - 11rem);
 }
-.card:hover {
-  border-color: rgba(26, 82, 255, 0.4) !important;
+.home-hero-pattern {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(180deg, rgba(0,0,0,0.95), rgba(0,0,0,0.2));
 }
-@media (min-width: 992px) {
-  .display-lg-1 { font-size: calc(1.625rem + 4.5vw); }
+.hero-logo {
+  width: min(18rem, 78vw);
+  border-radius: 10px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.26);
+}
+.hero-title {
+  font-size: 3.25rem;
+  line-height: 0.9;
+}
+@media (min-width: 768px) {
+  .hero-title {
+    font-size: 5rem;
+  }
+}
+@media (min-width: 1200px) {
+  .hero-title {
+    font-size: 7rem;
+  }
+}
+.brand-pill {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  border: 1px solid rgba(255, 209, 0, 0.38);
+  border-radius: 999px;
+  color: #ffd100;
+  background: rgba(255, 209, 0, 0.1);
+  padding: 0.4rem 0.85rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+.hero-slogan {
+  display: inline-flex;
+  color: #06285a;
+  background: #ffd100;
+  border-radius: 10px;
+  padding: 0.55rem 0.9rem;
+  font-weight: 900;
+}
+.match-phone {
+  width: min(100%, 22rem);
+  min-height: 33rem;
+  border-radius: 2rem;
+  border: 10px solid #031735;
+  background:
+    linear-gradient(180deg, rgba(255, 209, 0, 0.18), transparent 45%),
+    #083a78;
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.34);
+  padding: 1.25rem;
+}
+.phone-top,
+.score-card,
+.transaction-card,
+.uniform-card,
+.metric-tile {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+}
+.phone-top {
+  color: rgba(255, 255, 255, 0.82);
+  padding: 0.75rem 0.9rem;
+  font-size: 0.85rem;
+}
+.score-card {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  padding: 1.2rem 0.9rem;
+  color: #fff;
+  text-align: center;
+}
+.score-card strong {
+  color: #ffd100;
+  font-size: 2.1rem;
+}
+.transaction-card {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 1rem;
+  padding: 1rem;
+  color: #fff;
+}
+.transaction-card small,
+.uniform-card small,
+.metric-tile span {
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+}
+.transaction-card strong {
+  color: #ffd100;
+  font-size: 1.45rem;
+}
+.uniform-card {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-top: 1rem;
+  padding: 1rem;
+  color: #fff;
+}
+.uniform-mark {
+  width: 4rem;
+  height: 5rem;
+  flex: 0 0 auto;
+  border-radius: 1.2rem 1.2rem 0.35rem 0.35rem;
+  background:
+    linear-gradient(135deg, #083a78 0 48%, #ffd100 48% 62%, #ffffff 62% 66%, #083a78 66%),
+    #083a78;
+  box-shadow: inset 0 -0.65rem 0 #ffd100;
+}
+.metric-tile {
+  min-height: 8rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.25rem;
+}
+.metric-tile strong {
+  color: #ffd100;
+  font-size: 1.3rem;
+}
+.activation-chip,
+.uniform-list-item {
+  border-radius: 999px;
+  border: 1px solid rgba(255, 209, 0, 0.32);
+  background: rgba(255, 209, 0, 0.1);
+  color: #fff;
+  padding: 0.65rem 0.9rem;
+}
+.uniform-list-item {
+  border-radius: 10px;
 }
 </style>

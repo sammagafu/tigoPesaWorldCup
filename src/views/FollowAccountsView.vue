@@ -25,25 +25,25 @@ function followedAndContinue() {
       <div class="mx-auto my-4 my-md-5">
         <!-- Step indicator -->
         <div class="flex items-center justify-center gap-2 mb-6">
-          <span class="flex items-center justify-center w-6 h-6 rounded-full bg-safari-dark-blue/20 text-safari-dark-blue text-xs font-bold">✓</span>
-          <span class="h-px w-8 bg-safari-dark-blue/30"></span>
-          <span class="flex items-center justify-center w-6 h-6 rounded-full bg-safari-dark-blue/20 text-safari-dark-blue text-xs font-bold">✓</span>
-          <span class="h-px w-8 bg-safari-dark-blue/30"></span>
-          <span class="flex items-center justify-center w-6 h-6 rounded-full bg-safari-dark-blue text-white text-xs font-bold">3</span>
+          <span class="flex items-center justify-center w-6 h-6 rounded-full bg-safari-light-blue/20 text-safari-light-blue text-xs font-bold">✓</span>
+          <span class="h-px w-8 bg-safari-light-blue/30"></span>
+          <span class="flex items-center justify-center w-6 h-6 rounded-full bg-safari-light-blue/20 text-safari-light-blue text-xs font-bold">✓</span>
+          <span class="h-px w-8 bg-safari-light-blue/30"></span>
+          <span class="flex items-center justify-center w-6 h-6 rounded-full bg-safari-light-blue text-safari-dark-blue text-xs font-bold">3</span>
         </div>
-        <p class="text-xs text-text-muted mb-6">Step 3 of 5 — Follow us</p>
+        <p class="text-xs text-text-muted mb-6">Step 3 of 5 - Follow us</p>
 
         <h5 class="onboarding-heading font-display">
           Follow us to stay in the game
         </h5>
         <p class="onboarding-body">
-          Get live match updates, exclusive content, and winner announcements directly on your favourite platform. You can skip this step and follow later.
+          Get live match updates, Mixx Super App reminders, and daily winner announcements directly on your favourite platform.
         </p>
 
         <!-- Social follow buttons -->
         <div class="onboarding-ctas flex-wrap">
           <a
-            href="https://www.instagram.com/safarilager_tanzania/"
+            href="https://www.instagram.com/"
             target="_blank"
             rel="noopener noreferrer"
             class="onboarding-btn"
@@ -73,7 +73,7 @@ function followedAndContinue() {
           </a>
 
           <a
-            href="https://www.facebook.com/SafariLagerTz"
+            href="https://www.facebook.com/"
             target="_blank"
             rel="noopener noreferrer"
             class="onboarding-btn bg-[#1877F2]! hover:bg-[#1877F2]/90!"

@@ -4,7 +4,7 @@ import { useSquadStore } from '@/stores/squad'
 import { useUserStore } from '@/stores/user'
 import TeamDisplayView from '@/components/TeamDisplayView.vue'
 import { currentGameweek } from '@/data/fixtures'
-import kitImage from '@/assets/images/kit.png'
+import kitImage from '@/assets/images/mix-kit.svg'
 
 const squad = useSquadStore()
 const user = useUserStore()
@@ -65,7 +65,7 @@ function nextGameweek() {
           </div>
           <div class="card-body d-flex align-items-center gap-3">
             <div class="rounded-circle border border-white border-opacity-25 d-flex align-items-center justify-content-center small fw-bold text-white text-opacity-70" style="width: 48px; height: 48px;">MU</div>
-            <span class="small text-white">Safari Fantasy League</span>
+            <span class="small text-white">Mix by Yas Fantasy League</span>
           </div>
         </div>
 
@@ -76,16 +76,16 @@ function nextGameweek() {
           </div>
           <div class="card-body">
             <div class="mb-3">
-              <h3 class="small fw-semibold text-uppercase text-white text-opacity-60 mb-2">Broadcaster Leagues</h3>
+              <h3 class="small fw-semibold text-uppercase text-white text-opacity-60 mb-2">Activation Leagues</h3>
               <div class="d-flex justify-content-between py-2 border-bottom border-white border-opacity-10">
-                <span class="small text-white">SuperSport League</span>
+                <span class="small text-white">Shabikia Kibabe League</span>
                 <span class="small text-danger fw-semibold">726,066</span>
               </div>
             </div>
             <div>
               <h3 class="small fw-semibold text-uppercase text-white text-opacity-60 mb-2">Invitational Classic</h3>
               <ul class="list-unstyled small mb-0">
-                <li v-for="(league, i) in ['GGMU', 'Junto', 'PREMIER HEIST', 'Soccer Loverz', 'Wakanda na Vibonde']" :key="i" class="d-flex justify-content-between py-1">
+                <li v-for="(league, i) in ['Kariakoo Crew', 'Lipa Legends', 'Tuma FC', 'Vibanda XI', 'Mexico Dreamers']" :key="i" class="d-flex justify-content-between py-1">
                   <span class="text-white">{{ league }}</span>
                   <span class="text-white text-opacity-70">{{ [37, 4, 29, 18, 7][i] }}</span>
                 </li>

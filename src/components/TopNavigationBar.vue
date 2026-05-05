@@ -2,7 +2,7 @@
 import { ref, watch } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import { useUserStore } from '@/stores/user'
-import logoUrl from '@/assets/logo.svg'
+import logoUrl from '@/assets/images/mix-by-yas-logo.jpg'
 
 const user = useUserStore()
 const route = useRoute()
@@ -25,9 +25,9 @@ watch(() => route.path, () => {
 <template>
   <nav class="navbar navbar-dark fixed-top border-bottom border-white border-opacity-10 bg-dark bg-opacity-95 py-2 py-lg-3" style="backdrop-filter: blur(12px);" aria-label="Main navigation">
     <div class="navbar-container container d-flex flex-wrap align-items-center justify-content-between gap-2">
-      <RouterLink to="/" class="navbar-brand d-flex align-items-center gap-2" aria-label="Safari Fantasy Home">
-        <img :src="logoUrl" class="d-inline-block align-text-top navbar-logo" alt="Safari Fantasy" />
-        <span class="font-display fw-bold d-inline-block align-text-bottom">Fantasy</span>
+      <RouterLink to="/" class="navbar-brand d-flex align-items-center gap-2" aria-label="Mix by Yas Fantasy Home">
+        <img :src="logoUrl" class="d-inline-block align-text-top navbar-logo" alt="Mix by Yas" />
+        <span class="font-display fw-bold d-inline-block align-text-bottom">Shabikia Kibabe</span>
       </RouterLink>
 
       <button
@@ -75,9 +75,9 @@ watch(() => route.path, () => {
         </ul>
         <div class="navbar-actions d-flex align-items-center gap-2">
           <RouterLink v-if="!user.isLoggedIn" to="/login" class="btn btn-primary btn-sm fw-bold px-4">
-            Get started
+            Play now
           </RouterLink>
-          <span v-else class="font-display badge rounded-pill bg-danger text-white fw-bold py-2 px-3">
+          <span v-else class="font-display badge rounded-pill bg-danger text-dark fw-bold py-2 px-3">
             {{ user.totalPoints }} pts
           </span>
         </div>
@@ -89,9 +89,11 @@ watch(() => route.path, () => {
 
 <style scoped>
 .navbar-logo {
-  height: 44px;
+  height: 38px;
   width: auto;
   object-fit: contain;
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16);
 }
 .navbar-spacer {
   pointer-events: none;
@@ -99,7 +101,7 @@ watch(() => route.path, () => {
 }
 @media (min-width: 992px) {
   .navbar-logo {
-    height: 64px;
+    height: 46px;
   }
   .navbar-spacer {
     height: 86px;

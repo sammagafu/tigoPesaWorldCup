@@ -1,8 +1,8 @@
 <script setup>
 import { ref, computed } from 'vue'
 import { currentGameweek, gameweekDeadline, mockFixtures } from '@/data/fixtures'
-import kitImage from '@/assets/images/kit.png'
-import logoUrl from '@/assets/logo.svg'
+import kitImage from '@/assets/images/mix-kit.svg'
+import logoUrl from '@/assets/images/mix-by-yas-logo.jpg'
 
 const BENCH_SLOTS = ['B_GK', 'B_DEF', 'B_MID', 'B_FWD']
 const benchRows = [
@@ -160,7 +160,7 @@ const nextGameweek = computed(() => currentGameweek + 1)
                   justifyContent: 'center',
                   fontSize: '12px',
                   fontWeight: 800,
-                  background: 'rgba(237, 28, 36, 0.95)',
+                  background: 'rgba(247, 168, 41, 0.95)',
                   border: '1px solid rgba(255,255,255,0.22)',
                   boxShadow: '0 8px 18px rgba(0,0,0,0.25)',
                 }"
@@ -348,7 +348,7 @@ const nextGameweek = computed(() => currentGameweek + 1)
   right: 1rem;
   height: 2.5rem;
   border-radius: 0.75rem;
-  background: linear-gradient(90deg, rgba(26, 82, 255, 0.35) 0%, rgba(237, 28, 36, 0.2) 50%, rgba(26, 82, 255, 0.35) 100%);
+  background: linear-gradient(90deg, rgba(255, 209, 0, 0.35) 0%, rgba(247, 168, 41, 0.2) 50%, rgba(255, 209, 0, 0.35) 100%);
   border: 1px solid rgba(255, 255, 255, 0.25);
   display: flex;
   align-items: center;
@@ -390,7 +390,7 @@ const nextGameweek = computed(() => currentGameweek + 1)
   position: relative;
 }
 
-/* Points: rounded Safari red pill */
+/* Points: rounded Mix by Yas accent pill */
 .fantasy-player-card {
   position: relative;
 }

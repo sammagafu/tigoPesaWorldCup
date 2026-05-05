@@ -7,22 +7,22 @@
 @source "../App.vue";
 @source "../../index.html";
 
-/* Safari World Cup – branded design (blue theme only, no dark/light toggle) */
+/* Mix by Yas World Cup campaign design */
 @theme {
   --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
   --font-display: 'Rawer', ui-sans-serif, system-ui, sans-serif;
 
   /* Brand */
-  --color-safari-light-blue: #1a52ff;
-  --color-safari-dark-blue: #0d0b5c;
-  --color-safari-red: #ed1c24;
+  --color-safari-light-blue: #ffd100;
+  --color-safari-dark-blue: #083a78;
+  --color-safari-red: #f7a829;
   --color-safari-black: #000000;
   --color-safari-white: #ffffff;
   --color-die-line-spot: #ff00ff;
 
-  /* Branded UI – Safari blue (safari-dark-blue base, safari-light-blue accent) */
-  --color-surface: #0d0b5c;
-  --color-surface-elevated: #151278;
+  /* Branded UI – Mix by Yas navy base, yellow accent */
+  --color-surface: #06285a;
+  --color-surface-elevated: #083a78;
   --color-border-subtle: rgba(255, 255, 255, 0.12);
   --color-border-default: rgba(255, 255, 255, 0.2);
   --color-text-primary: #f1f5f9;
@@ -42,7 +42,7 @@
   --shadow-nav: 0 1px 0 0 rgb(255 255 255 / 0.06);
 
   /* Surface overlay (for hero gradient) */
-  --surface-overlay: linear-gradient(180deg, rgba(13, 11, 92, 0.85) 0%, rgba(13, 11, 92, 0.6) 50%, rgba(13, 11, 92, 0.9) 100%);
+  --surface-overlay: linear-gradient(180deg, rgba(6, 40, 90, 0.82) 0%, rgba(8, 58, 120, 0.58) 50%, rgba(6, 40, 90, 0.92) 100%);
 }
 
 /* Keep a single palette: expose non-Tailwind aliases too */
@@ -111,18 +111,18 @@ button, .btn-primary, .btn-white, .btn-accent, .nav-btn, .fp-pill,
   justify-content: center;
   padding: 0.9rem 1.25rem;
   border-radius: 10px;
-  font-size: clamp(1rem, 2.8vw, 1.125rem);
+  font-size: 1rem;
   font-weight: 700;
   font-family: 'Rawer', ui-sans-serif, system-ui, sans-serif;
-  background: var(--safari-red);
-  color: white;
+  background: var(--safari-light-blue);
+  color: var(--safari-dark-blue);
   box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.07);
   transition: background 0.2s, transform 0.15s;
   min-height: 2.75rem; /* 44px tap target */
 }
 @media (hover: hover) and (pointer: fine) {
   .btn-primary:hover {
-    background: rgba(237, 28, 36, 0.9);
+    background: #f7c600;
     transform: translateY(-2px);
   }
 }
@@ -132,7 +132,7 @@ button, .btn-primary, .btn-white, .btn-accent, .nav-btn, .fp-pill,
   justify-content: center;
   padding: 0.9rem 1.25rem;
   border-radius: 10px;
-  font-size: clamp(1rem, 2.8vw, 1.125rem);
+  font-size: 1rem;
   font-weight: 700;
   font-family: 'Rawer', ui-sans-serif, system-ui, sans-serif;
   background: #fff;
@@ -173,7 +173,7 @@ button, .btn-primary, .btn-white, .btn-accent, .nav-btn, .fp-pill,
   font-weight: 700;
   font-family: 'Rawer', ui-sans-serif, system-ui, sans-serif;
   color: var(--safari-dark-blue);
-  border: 1px solid rgba(13, 11, 92, 0.3);
+  border: 1px solid rgba(8, 58, 120, 0.3);
   background: transparent;
   transition: border-color 0.2s, color 0.2s, transform 0.2s;
   min-height: 2.75rem; /* 44px tap target */
@@ -201,19 +201,19 @@ button, .btn-primary, .btn-white, .btn-accent, .nav-btn, .fp-pill,
 }
 .nav-btn-accent {
   color: var(--safari-dark-blue);
-  border: 1px solid rgba(13, 11, 92, 0.3);
+  border: 1px solid rgba(8, 58, 120, 0.3);
   background: transparent;
 }
 .nav-btn-accent:hover {
   border-color: var(--safari-dark-blue);
 }
 .nav-btn-primary {
-  background: var(--safari-red);
-  color: white;
+  background: var(--safari-light-blue);
+  color: var(--safari-dark-blue);
   border: 1px solid transparent;
 }
 .nav-btn-primary:hover {
-  background: rgba(237, 28, 36, 0.9);
+  background: #f7c600;
 }
 
 /* Top bar: ensure nav links are visible on desktop and when mobile menu is open */
@@ -265,26 +265,26 @@ button, .btn-primary, .btn-white, .btn-accent, .nav-btn, .fp-pill,
 
 /* Page header – consistent typography */
 .page-header h1 {
-  @apply font-display text-2xl sm:text-3xl font-bold text-text-primary tracking-tight;
-  letter-spacing: -0.02em;
+  @apply font-display text-2xl sm:text-3xl font-bold text-text-primary;
+  letter-spacing: 0;
 }
 .page-header p {
   @apply text-base text-text-secondary leading-relaxed mt-1;
 }
 
-/* Fantasy panel: team / transfer (Safari brand colors) */
+/* Fantasy panel: team / transfer (Mix by Yas brand colors) */
 .fantasy-panel {
-  --fp-bg: #0d0b5c;
-  --fp-bg-elevated: #151278;
-  --fp-bg-surface: #1e1a8a;
+  --fp-bg: #06285a;
+  --fp-bg-elevated: #083a78;
+  --fp-bg-surface: #0d4a91;
   --fp-border: rgba(255, 255, 255, 0.15);
   --fp-text: #ffffff;
   --fp-text-secondary: rgba(255, 255, 255, 0.9);
   --fp-text-muted: rgba(255, 255, 255, 0.6);
-  --fp-accent: #1a52ff;
-  --fp-accent-hover: #3d6dff;
-  --fp-red: #ed1c24;
-  --fp-blue: #1a52ff;
+  --fp-accent: #ffd100;
+  --fp-accent-hover: #f7c600;
+  --fp-red: #f7a829;
+  --fp-blue: #ffd100;
   background: var(--fp-bg);
   color: var(--fp-text);
 }
@@ -333,10 +333,10 @@ button, .btn-primary, .btn-white, .btn-accent, .nav-btn, .fp-pill,
 .fantasy-panel .fp-select:focus {
   outline: none;
   border-color: var(--fp-accent);
-  box-shadow: 0 0 0 2px rgba(26, 82, 255, 0.3);
+  box-shadow: 0 0 0 2px rgba(255, 209, 0, 0.3);
 }
 
-/* Onboarding card – Flowbite-style layout with Safari theme */
+/* Onboarding card – Flowbite-style layout with Mix by Yas theme */
 .onboarding-card {
   @apply w-full text-center bg-surface-elevated p-6 border border-white/[0.08] rounded-lg shadow-sm;
 }
@@ -423,7 +423,7 @@ button, .btn-primary, .btn-white, .btn-accent, .nav-btn, .fp-pill,
 
 .fantasy-player-card:hover {
   border-color: var(--fp-accent);
-  box-shadow: 0 0 0 2px rgba(26, 82, 255, 0.25);
+  box-shadow: 0 0 0 2px rgba(255, 209, 0, 0.25);
 }
 
 .fantasy-player-card .jersey {

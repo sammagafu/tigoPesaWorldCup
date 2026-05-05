@@ -5,8 +5,8 @@ import { useSquadStore } from '@/stores/squad'
 import { useUserStore } from '@/stores/user'
 import { mockPlayers, worldCupTeams } from '@/data/players'
 import { currentGameweek, gameweekDeadline, gameweekRange, mockFixtures } from '@/data/fixtures'
-import kitImage from '@/assets/images/kit.png'
-import logoUrl from '@/assets/logo.svg'
+import kitImage from '@/assets/images/mix-kit.svg'
+import logoUrl from '@/assets/images/mix-by-yas-logo.jpg'
 
 const squad = useSquadStore()
 const user = useUserStore()
@@ -616,7 +616,7 @@ watch(() => squad.picks.length, (len) => {
                       <div
                         class="jersey jersey-kit d-flex align-items-center justify-content-center text-white fw-bold shrink-0"
                         :style="{ backgroundImage: `url(${kitImage})`, width: '32px', height: '32px' }"
-                        title="Safari jersey"
+                        title="Mix by Yas jersey"
                       />
                       <span class="text-sm font-medium text-white">{{ pick.player?.name }}</span>
                       <span class="text-xs text-[var(--fp-text-muted)]">{{ pick.player?.position }}</span>
@@ -790,7 +790,7 @@ watch(() => squad.picks.length, (len) => {
   position: relative;
 }
 
-/* Points: rounded Safari red pill (reference style) */
+/* Points: rounded Mix by Yas accent pill */
 .fantasy-pitch .fantasy-player-card {
   position: relative;
 }
@@ -862,7 +862,7 @@ watch(() => squad.picks.length, (len) => {
   right: 1rem;
   height: 2.5rem;
   border-radius: 0.75rem;
-  background: linear-gradient(90deg, rgba(26, 82, 255, 0.35) 0%, rgba(237, 28, 36, 0.2) 50%, rgba(26, 82, 255, 0.35) 100%);
+  background: linear-gradient(90deg, rgba(255, 209, 0, 0.35) 0%, rgba(247, 168, 41, 0.2) 50%, rgba(255, 209, 0, 0.35) 100%);
   border: 1px solid rgba(255, 255, 255, 0.25);
   display: flex;
   align-items: center;
@@ -876,7 +876,7 @@ watch(() => squad.picks.length, (len) => {
   opacity: 0.95;
   filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
 }
-/* Safari kit image – no solid background, kit only */
+/* Mix by Yas kit image - no solid background, kit only */
 .jersey-kit {
   background-color: transparent !important;
   background-size: contain;

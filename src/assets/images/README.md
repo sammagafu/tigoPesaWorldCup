@@ -1,8 +1,4 @@
-# Hero background images
+# Mix by Yas campaign assets
 
-Add these files for the Home hero section:
-
-- **bg-mobo.jpg** – used on mobile (shown below `md` breakpoint)
-- **bg-web.jpg** – used on desktop (shown from `md` breakpoint up)
-
-Supported formats: `.jpg`, `.jpeg`, `.webp`, or `.png`. If you use a different extension, update the imports in `src/views/HomeView.vue`.
+- `mix-by-yas-logo.jpg` is the locked Mix by Yas logo reference copied from the provided brand file.
+- `mix-kit.svg` is the fantasy squad kit used in pitch and team views.

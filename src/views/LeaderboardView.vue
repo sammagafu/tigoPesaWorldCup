@@ -14,16 +14,16 @@ onMounted(() => {
   if (leaderboard.national.length === 0) {
     leaderboard.setNational([
       { id: 'm1', teamName: 'Fan One', name: 'Fan One', points: 284, transfers: 2 },
-      { id: 'm2', teamName: 'Safari Star', name: 'Safari Star', points: 276, transfers: 4 },
-      { id: 'm3', teamName: 'World Cup Wizard', name: 'World Cup Wizard', points: 268, transfers: 3 },
+      { id: 'm2', teamName: 'Kibabe Stars', name: 'Kibabe Stars', points: 276, transfers: 4 },
+      { id: 'm3', teamName: 'Tuma Tacticians', name: 'Tuma Tacticians', points: 268, transfers: 3 },
       { id: 'me', teamName: user.teamName || 'My Team', name: 'You', points: user.totalPoints, transfers: user.transfersUsed },
-      { id: 'm4', teamName: 'Bar Regular', name: 'Bar Regular', points: 245, transfers: 6 },
+      { id: 'm4', teamName: 'Vibanda Kings', name: 'Vibanda Kings', points: 245, transfers: 6 },
     ])
     leaderboard.setRegional(leaderboard.national.slice(0, 5))
     leaderboard.setBar([
-      { id: 'b1', rank: 1, name: 'Bar Alpha', avgPoints: 262 },
-      { id: 'b2', rank: 2, name: 'Bar Beta', avgPoints: 248 },
-      { id: 'b3', rank: 3, name: 'Bar Gamma', avgPoints: 235 },
+      { id: 'b1', rank: 1, name: 'Kariakoo Viewing Zone', avgPoints: 262 },
+      { id: 'b2', rank: 2, name: 'Mwanza Roadshow Stop', avgPoints: 248 },
+      { id: 'b3', rank: 3, name: 'Arusha Fan Lounge', avgPoints: 235 },
     ])
   }
 })
@@ -31,12 +31,12 @@ onMounted(() => {
 const tabs = [
   { id: 'national', label: 'National' },
   { id: 'regional', label: 'Regional' },
-  { id: 'bar', label: 'Bar leaderboard' },
+  { id: 'bar', label: 'Venue leaderboard' },
 ]
 
 const columns = computed(() => {
   if (leaderboard.currentView === 'bar') {
-    return ['Rank', 'Bar', 'Avg points']
+    return ['Rank', 'Venue', 'Avg points']
   }
   return ['Rank', 'Manager', 'Points', 'Transfers']
 })
@@ -116,7 +116,7 @@ function backToLeaderboard() {
           </div>
           <div class="card-body d-flex align-items-center gap-3">
             <div class="rounded-circle border border-white border-opacity-25 d-flex align-items-center justify-content-center small fw-bold text-white text-opacity-70" style="width: 48px; height: 48px;">MU</div>
-            <span class="small text-white">Safari Fantasy League</span>
+            <span class="small text-white">Mix by Yas Fantasy League</span>
           </div>
         </div>
 
@@ -127,16 +127,16 @@ function backToLeaderboard() {
           </div>
           <div class="card-body">
             <div class="mb-3">
-              <h3 class="small fw-semibold text-uppercase text-white text-opacity-60 mb-2">Broadcaster Leagues</h3>
+              <h3 class="small fw-semibold text-uppercase text-white text-opacity-60 mb-2">Activation Leagues</h3>
               <div class="d-flex justify-content-between py-2 border-bottom border-white border-opacity-10">
-                <span class="small text-white">SuperSport League</span>
+                <span class="small text-white">Shabikia Kibabe League</span>
                 <span class="small text-danger fw-semibold">726,066</span>
               </div>
             </div>
             <div>
               <h3 class="small fw-semibold text-uppercase text-white text-opacity-60 mb-2">Invitational Classic</h3>
               <ul class="list-unstyled small mb-0">
-                <li v-for="(league, i) in ['GGMU', 'Junto', 'PREMIER HEIST', 'Soccer Loverz', 'Wakanda na Vibonde']" :key="i" class="d-flex justify-content-between py-1">
+                <li v-for="(league, i) in ['Kariakoo Crew', 'Lipa Legends', 'Tuma FC', 'Vibanda XI', 'Mexico Dreamers']" :key="i" class="d-flex justify-content-between py-1">
                   <span class="text-white">{{ league }}</span>
                   <span class="text-white text-opacity-70">{{ [37, 4, 29, 18, 7][i] }}</span>
                 </li>
@@ -150,7 +150,7 @@ function backToLeaderboard() {
       <main class="col-12 col-lg-8 col-xl-9">
         <header v-if="!leaderboard.selectedManagerId" class="mb-4">
           <h1 class="h3 fw-bold text-white mb-1">Leaderboard</h1>
-          <p class="text-white text-opacity-80 small mb-0">National, regional, and bar mini-leagues. Click a manager to view their team.</p>
+          <p class="text-white text-opacity-80 small mb-0">National, regional, and activation venue mini-leagues. Click a manager to view their team.</p>
         </header>
 
         <!-- Team view -->
